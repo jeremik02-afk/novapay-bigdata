@@ -17,22 +17,22 @@ La tabla principal del modelo de datos será **Transactions**, la cual provendr�
 La tabla **Transactions** estará compuesta por las siguientes columnas y sus respectivos tipos de datos en Power BI.
 
 
-| Columna             | Tipo de dato   
-| ------------------- | -------------- 
-| id_transaccion      |    
-| cliente_id          |         
-| fecha               |          
-| tipo_transaccion    | 
-| monto               | 
-| comision            | 
-| metodo_pago         | 
-| canal               | 
-| estado              | 
-| provincia           | 
-| trimestre           | 
-| rango_monto         | 
-| comision_porcentaje | 
-| es_transaccion_alta | 
+| Columna | Descripción | Tipo de dato en Power BI |
+|---------|-------------|--------------------------|
+| id_transaccion | Identificador único de la transacción | Whole Number |
+| fecha | Fecha de la transacción convertida al formato Date | Date |
+| cliente_id | Código identificador del cliente | Text |
+| tipo_transaccion | Tipo de operación realizada (DEPOSITO, RETIRO, TRANSFERENCIA, PAGO_SERVICIO, PRESTAMO) | Text |
+| canal | Canal utilizado para la transacción (APP, WEB, AGENTE, ATM) | Text |
+| monto | Monto de la transacción en USD limpio y convertido a valor numérico | Decimal Number |
+| comision | Comisión asociada a la transacción en USD, con valores nulos tratados | Decimal Number |
+| provincia | Provincia de Panamá asociada a la transacción | Text |
+| estado | Estado de la transacción (COMPLETADA, PENDIENTE, RECHAZADA) | Text |
+| metodo_pago | Método utilizado para realizar la transacción, con valores nulos reemplazados | Text |
+| trimestre | Trimestre de la transacción generado a partir de la fecha (ejemplo: T1-2025) | Text |
+| rango_monto | Clasificación del monto según su valor (BAJO, MEDIO, ALTO) | Text |
+| comision_porcentaje | Porcentaje calculado de comisión respecto al monto de la transacción | Decimal Number |
+| es_transaccion_alta | Indica si la transacción tiene monto mayor o igual a 500 y estado COMPLETADA | True/False |
 
 ---
 
