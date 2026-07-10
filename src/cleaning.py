@@ -2,8 +2,6 @@
 
 ## IMPORTACIONES
 
-from asyncio import FIRST_EXCEPTION
-
 import pandas as pd
 import numpy as np
 
