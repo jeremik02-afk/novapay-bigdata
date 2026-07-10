@@ -33,3 +33,32 @@ def initial_inspection(df):
 
 
 df = initial_inspection(df)
+
+## ELIMINACIÓN DE DUPLICADOS - rama feature/remove-duplicates
+
+
+def remove_duplicates(df):
+    # Filas completamente duplicadas
+    print("eliminando filas completamente duplicadas...")
+    df = df.drop_duplicates()
+    print("se eliminaron ", original_rows - df.shape[0], " filas duplicadas")
+    # Duplicados en id_transaccion
+    print("duplicados en id_transaccion: ")
+    id_trans_before = df[df.duplicated(subset=["id_transaccion"], keep="first")]
+    print(id_trans_before.shape[0])
+    print("limpieza de id_transaccion duplicados...")
+    while id_trans_before.shape[0] != 0:
+        df = df.drop_duplicates(subset=["id_transaccion"], keep="first")
+        id_trans_after = df[df.duplicated(subset=["id_transaccion"], keep="first")]
+        print(
+            "se eliminaron ",
+            id_trans_before.shape[0] - id_trans_after.shape[0],
+            " filas duplicadas en id_transaccion",
+        )
+    else:
+        print("no hay duplicados en id_transaccion")
+
+    return df
+
+
+df = remove_duplicates(df)
