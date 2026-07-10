@@ -7,7 +7,9 @@ import numpy as np
 
 df = pd.read_csv("data/transacciones_novapay.csv")
 
-og_lines = df.shape[0]
+# Dimensiones originales para comparar en el resumen final
+original_rows = df.shape[0]
+original_columns = df.shape[1]
 
 ## INSPECCIÓN INICIAL - rama feature/initial-inspection
 
