@@ -87,7 +87,10 @@ for inicio in range(1, n + 1, chunk_size):
         chunk_df = pd.concat([chunk_df, chunk_df.sample(frac=0.02)], ignore_index=True)
 
     chunk_df.to_csv(
-        "transacciones_novapay.csv", mode="a", index=False, header=not header_escrito
+        "data/transacciones_novapay.csv",
+        mode="a",
+        index=False,
+        header=not header_escrito,
     )
 
     header_escrito = True
