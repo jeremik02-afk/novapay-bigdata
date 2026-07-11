@@ -41,6 +41,8 @@ def remove_duplicates(df):
     print("PASO 2 — ELIMINACIÓN DE DUPLICADOS")
     print("=" * 70)
 
+    original_rows = df.shape[0]
+
     # Filas completamente duplicadas
     print("\neliminando filas completamente duplicadas...")
     df = df.drop_duplicates()
