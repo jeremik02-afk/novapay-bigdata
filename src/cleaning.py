@@ -18,13 +18,13 @@ def initial_inspection(df):
 
     print("Dimensiones del dataset: ")
     print(df.shape)
-    print("Tipos de datos: ")
+    print("\nTipos de datos: ")
     print(df.dtypes)
-    print("valores nulos x columna:")
+    print("\nvalores nulos x columna:")
     print(df.isnull().sum())
-    print("porcentaje de valores nulos: ")
+    print("\nporcentaje de valores nulos: ")
     print(df.isnull().sum() / df.shape[0] * 100)
-    print("valores duplicados: ")
+    print("\nvalores duplicados: ")
     print(df.duplicated().sum())
 
     return df
@@ -37,11 +37,11 @@ df = initial_inspection(df)
 
 def remove_duplicates(df):
     # Filas completamente duplicadas
-    print("eliminando filas completamente duplicadas...")
+    print("\neliminando filas completamente duplicadas...")
     df = df.drop_duplicates()
     print("se eliminaron ", original_rows - df.shape[0], " filas duplicadas")
     # Duplicados en id_transaccion
-    print("duplicados en id_transaccion: ")
+    print("\nduplicados en id_transaccion: ")
     id_trans_before = df[df.duplicated(subset=["id_transaccion"], keep="first")]
     print(id_trans_before.shape[0])
     print("limpieza de id_transaccion duplicados...")
@@ -64,7 +64,7 @@ df = remove_duplicates(df)
 
 def clean_text_columns(df):
 
-    print("value_counts de tipo_transaccion antes de la limpieza: ")
+    print("\nvalue_counts de tipo_transaccion antes de la limpieza: ")
     print(df["tipo_transaccion"].value_counts())
 
     df["tipo_transaccion"] = df["tipo_transaccion"].str.replace(
@@ -73,13 +73,40 @@ def clean_text_columns(df):
     df["tipo_transaccion"] = df["tipo_transaccion"].str.strip().str.upper()
     df["cliente_id"] = df["cliente_id"].str.strip()
 
-    print("value_counts de tipo_transaccion despues de la limpieza: ")
+    print("\nvalue_counts de tipo_transaccion despues de la limpieza: ")
     print(df["tipo_transaccion"].value_counts())
 
     return df
 
 
 df = clean_text_columns(df)
+
+## CONVERSIÓN Y VALIDACIÓN DE MONTO - rama feature/convert-amount-type
+
+
+def clean_amount(df):
+
+    df["monto"] = df["monto"].astype(str).str.replace("$", "", regex=False)
+    df["monto"] = pd.to_numeric(df["monto"], errors="coerce")
+    monto_failed = df["monto"].isna().sum()
+
+    print("\nvalores negativos encontrados: ")
+    print((df["monto"] < 0).sum())
+
+    df.loc[df["monto"] < 0, "monto"] = np.nan
+
+    print("\nValores negativos después de la limpieza: ")
+    print((df["monto"] < 0).sum())
+
+    print("\nTipo de dato de monto tras la limpieza:")
+    print(df["monto"].dtype)
+
+    print(f"\nValores que fallaron la conversión a numérico: {monto_failed}")
+
+    return df
+
+
+df = clean_amount(df)
 
 ## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
 
