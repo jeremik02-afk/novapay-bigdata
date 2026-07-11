@@ -108,6 +108,23 @@ def clean_amount(df):
 
 df = clean_amount(df)
 
+
+## CONVERSIÓN Y VALIDACIÓN DE DATE- rama feature/convert-date-type
+
+
+def clean_date(df):
+
+    print("\n=" * 70)
+    print("PASO 6 — CONVERSIÓN Y VALIDACIÓN DE FECHA")
+    print("=" * 70)
+
+    print("\nTipo de fecha antes:", df["fecha"].dtype)
+
+    df["fecha"] = pd.to_datetime(df["fecha"], dayfirst=True, errors="coerce")
+
+    return df
+
+
 ## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
 
 
