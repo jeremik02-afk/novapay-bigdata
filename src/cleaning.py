@@ -16,7 +16,11 @@ original_columns = df.shape[1]
 
 def initial_inspection(df):
 
-    print("Dimensiones del dataset: ")
+    print("=" * 70)
+    print("PASO 1 — INSPECCIÓN INICIAL")
+    print("=" * 70)
+
+    print("\nDimensiones del dataset: ")
     print(df.shape)
     print("\nTipos de datos: ")
     print(df.dtypes)
@@ -36,6 +40,11 @@ df = initial_inspection(df)
 
 
 def remove_duplicates(df):
+
+    print("=" * 70)
+    print("PASO 2 — ELIMINACIÓN DE DUPLICADOS")
+    print("=" * 70)
+
     # Filas completamente duplicadas
     print("\neliminando filas completamente duplicadas...")
     df = df.drop_duplicates()
@@ -61,8 +70,14 @@ def remove_duplicates(df):
 
 df = remove_duplicates(df)
 
+## NORMALIZACIÓN DE COLUMNAS DE TEXTO
+
 
 def clean_text_columns(df):
+
+    print("=" * 70)
+    print("PASO 3 — NORMALIZACIÓN DE COLUMNAS DE TEXTO")
+    print("=" * 70)
 
     print("\nvalue_counts de tipo_transaccion antes de la limpieza: ")
     print(df["tipo_transaccion"].value_counts())
@@ -85,6 +100,10 @@ df = clean_text_columns(df)
 
 
 def clean_amount(df):
+
+    print("=" * 70)
+    print("PASO 4 — CONVERSIÓN Y VALIDACIÓN DE MONTO")
+    print("=" * 70)
 
     df["monto"] = df["monto"].astype(str).str.replace("$", "", regex=False)
     df["monto"] = pd.to_numeric(df["monto"], errors="coerce")
@@ -115,7 +134,7 @@ df = clean_amount(df)
 def clean_date(df):
 
     print("=" * 70)
-    print("PASO 6 — CONVERSIÓN Y VALIDACIÓN DE FECHA")
+    print("PASO 5 — CONVERSIÓN Y VALIDACIÓN DE FECHA")
     print("=" * 70)
 
     print("\nTipo de fecha antes:", df["fecha"].dtype)
@@ -147,5 +166,6 @@ def clean_data(df):
     df = remove_duplicates(df)
     df = clean_text_columns(df)
     df = clean_amount(df)
+    df = clean_date(df)
 
     return df
