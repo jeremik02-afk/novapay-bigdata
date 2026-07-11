@@ -114,15 +114,29 @@ df = clean_amount(df)
 
 def clean_date(df):
 
-    print("\n=" * 70)
+    print("=" * 70)
     print("PASO 6 — CONVERSIÓN Y VALIDACIÓN DE FECHA")
     print("=" * 70)
 
     print("\nTipo de fecha antes:", df["fecha"].dtype)
+    print("\nEjemplos antes:")
+    print(df["fecha"].head(15))
 
-    df["fecha"] = pd.to_datetime(df["fecha"], dayfirst=True, errors="coerce")
+    df["fecha"] = pd.to_datetime(
+        df["fecha"], format="mixed", dayfirst=True, errors="coerce"
+    )
+    print("\nTipo de fecha después de la conversión", df["fecha"].dtype)
+
+    date_failed = df["fecha"].isnull().sum()
+    print(f"\nFechas que no se pudieron convertir: {date_failed}")
+
+    print("\nEjemplos después:")
+    print(df["fecha"].head(15))
 
     return df
+
+
+df = clean_date(df)
 
 
 ## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
