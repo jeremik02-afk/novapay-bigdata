@@ -157,6 +157,57 @@ def clean_date(df):
 
 df = clean_date(df)
 
+## TRATAMIENTO DE VALORES NULOS
+
+
+def handle_nulls(df):
+
+    print("=" * 70)
+    print("PASO 6 — TRATAMIENTO DE VALORES NULOS")
+    print("=" * 70)
+
+    print(f"\nDataset antes de tratamiento de nulos: {df.shape}")
+
+    # Valores antes
+    null_amount = df["monto"].isnull().sum()
+    null_commission = df["comision"].isnull().sum()
+    null_paymenth_metod = df["metodo_pago"].isnull().sum()
+
+    print(f"\nNulos en columna 'monto' antes: {null_amount}")
+    print(f"\nNulos en columna 'comision' antes: {null_commission}")
+    print(f"\nNulos en columna 'metodo_pago' antes: {null_paymenth_metod} ")
+
+    # columna monto
+    df = df.dropna(subset=["monto"]).reset_index(drop=True)
+    null_amount_after = df["monto"].isnull().sum()
+
+    # Limpieza columna comision
+    df["comision"] = df["comision"].fillna(
+        df.groupby("tipo_transaccion")["comision"].transform("median")
+    )
+
+    null_commission_after = df["comision"].isnull().sum()
+
+    # columna metodo_pago
+    df["metodo_pago"] = df["metodo_pago"].fillna("NOT_SPECIFIED")
+    null_paymenth_metod_after = df["metodo_pago"].isnull().sum()
+
+    # Valores después
+    print("-" * 70)
+    print(f"\nDataset después de tratamiento de nulos: {df.shape}")
+    print(f"\nNulos en columna 'monto' después de dropna: {null_amount_after}")
+    print(f"\nNulos en comision después: {null_commission_after}")
+    print("Ejemplos:")
+    print(df["comision"].head(5))
+    print(f"\nNulos en columna 'metodo_pago' después: {null_paymenth_metod_after}")
+    print("Ejemplos:")
+    print(df["metodo_pago"].head(5))
+
+    return df
+
+
+df = handle_nulls(df)
+
 
 ## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
 
@@ -167,5 +218,6 @@ def clean_data(df):
     df = clean_text_columns(df)
     df = clean_amount(df)
     df = clean_date(df)
+    df = handle_nulls(df)
 
     return df
