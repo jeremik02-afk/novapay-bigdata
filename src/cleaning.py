@@ -60,3 +60,12 @@ def remove_duplicates(df):
 
 
 df = remove_duplicates(df)
+
+## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
+
+
+def clean_data(df):
+    df = initial_inspection(df)
+    df = remove_duplicates(df)
+
+    return df
