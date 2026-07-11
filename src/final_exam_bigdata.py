@@ -2,15 +2,20 @@
 
 import pandas as pd
 
-from cleaning import clean_data
-from transformation import transform_data
 from analysis import generate_analysis
+from cleaning import run_cleaning_pipeline
+from transformation import transform_data
 
 
 def main():
+
     df = pd.read_csv("data/transacciones_novapay.csv")
 
-    df = clean_data(df)
+    # Dimensiones originales para comparar en el resumen final
+    original_rows = df.shape[0]
+    original_columns = df.shape[1]
+
+    df = run_cleaning_pipeline(df)
     df = transform_data(df)
     df = generate_analysis(df)
 

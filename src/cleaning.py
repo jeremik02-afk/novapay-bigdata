@@ -1,15 +1,7 @@
-## Aquí se va a desarrollar la Tarea 1 - Carga, inspección y limpieza del dataset (Python) - VER PDF DE EXAMEN FINAL PARA VER LOS PASOS.
-
-## IMPORTACIONES
-
 import numpy as np
 import pandas as pd
 
 df = pd.read_csv("data/transacciones_novapay.csv")
-
-# Dimensiones originales para comparar en el resumen final
-original_rows = df.shape[0]
-original_columns = df.shape[1]
 
 ## INSPECCIÓN INICIAL - rama feature/initial-inspection
 
@@ -34,8 +26,6 @@ def initial_inspection(df):
     return df
 
 
-df = initial_inspection(df)
-
 ## ELIMINACIÓN DE DUPLICADOS - rama feature/remove-duplicates
 
 
@@ -44,6 +34,8 @@ def remove_duplicates(df):
     print("=" * 70)
     print("PASO 2 — ELIMINACIÓN DE DUPLICADOS")
     print("=" * 70)
+
+    original_rows = df.shape[0]
 
     # Filas completamente duplicadas
     print("\neliminando filas completamente duplicadas...")
@@ -68,8 +60,6 @@ def remove_duplicates(df):
     return df
 
 
-df = remove_duplicates(df)
-
 ## NORMALIZACIÓN DE COLUMNAS DE TEXTO
 
 
@@ -93,8 +83,6 @@ def clean_text_columns(df):
 
     return df
 
-
-df = clean_text_columns(df)
 
 ## CONVERSIÓN Y VALIDACIÓN DE MONTO - rama feature/convert-amount-type
 
@@ -125,9 +113,6 @@ def clean_amount(df):
     return df
 
 
-df = clean_amount(df)
-
-
 ## CONVERSIÓN Y VALIDACIÓN DE DATE- rama feature/convert-date-type
 
 
@@ -154,8 +139,6 @@ def clean_date(df):
 
     return df
 
-
-df = clean_date(df)
 
 ## TRATAMIENTO DE VALORES NULOS
 
@@ -206,13 +189,10 @@ def handle_nulls(df):
     return df
 
 
-df = handle_nulls(df)
-
-
 ## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
 
 
-def clean_data(df):
+def run_cleaning_pipeline(df):
     df = initial_inspection(df)
     df = remove_duplicates(df)
     df = clean_text_columns(df)
