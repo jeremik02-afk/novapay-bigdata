@@ -190,6 +190,8 @@ def handle_nulls(df):
     print("Ejemplos:")
     print(df["comision"].head(10))
 
+    # columna metodo_pagos
+
     return df
 
 
