@@ -87,5 +87,6 @@ df = clean_text_columns(df)
 def clean_data(df):
     df = initial_inspection(df)
     df = remove_duplicates(df)
+    df = clean_text_columns(df)
 
     return df
