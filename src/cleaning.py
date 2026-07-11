@@ -157,6 +157,33 @@ def clean_date(df):
 
 df = clean_date(df)
 
+## TRATAMIENTO DE VALORES NULOS
+
+
+def handle_nulls(df):
+
+    print("=" * 70)
+    print("PASO 6 — TRATAMIENTO DE VALORES NULOS")
+    print("=" * 70)
+
+    # columna monto
+    print(f"\nFilas antes de dropna: ", len(df))
+
+    null_amount = df["monto"].isnull().sum()
+    print(f"\nFilas con nulos en columna 'monto': {null_amount}")
+
+    df = df.dropna(subset=["monto"]).reset_index(drop=True)
+    null_amount_after = df["monto"].isnull().sum()
+    print(f"\nFilas después de dropna: ", len(df))
+    print(
+        f"\nFilas con nulos en columna 'monto' después de dropna: {null_amount_after}"
+    )
+
+    return df
+
+
+df = handle_nulls(df)
+
 
 ## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
 
