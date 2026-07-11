@@ -166,7 +166,7 @@ def handle_nulls(df):
     print("PASO 6 — TRATAMIENTO DE VALORES NULOS")
     print("=" * 70)
 
-    print(f"\nFilas antes de dropna: ", len(df))
+    print(f"\nDataset antes de tratamiento de nulos: {df.shape}")
 
     # Valores antes
     null_amount = df["monto"].isnull().sum()
@@ -194,7 +194,7 @@ def handle_nulls(df):
 
     # Valores después
     print("-" * 70)
-    print(f"\nFilas después de dropna: ", len(df))
+    print(f"\nDataset después de tratamiento de nulos: {df.shape}")
     print(f"\nNulos en columna 'monto' después de dropna: {null_amount_after}")
     print(f"\nNulos en comision después: {null_commission_after}")
     print("Ejemplos:")
@@ -218,5 +218,6 @@ def clean_data(df):
     df = clean_text_columns(df)
     df = clean_amount(df)
     df = clean_date(df)
+    df = handle_nulls(df)
 
     return df
