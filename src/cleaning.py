@@ -2,8 +2,8 @@
 
 ## IMPORTACIONES
 
-import pandas as pd
 import numpy as np
+import pandas as pd
 
 df = pd.read_csv("data/transacciones_novapay.csv")
 
@@ -60,6 +60,26 @@ def remove_duplicates(df):
 
 
 df = remove_duplicates(df)
+
+
+def clean_text_columns(df):
+
+    print("value_counts de tipo_transaccion antes de la limpieza: ")
+    print(df["tipo_transaccion"].value_counts())
+
+    df["tipo_transaccion"] = df["tipo_transaccion"].str.replace(
+        "RETIROe", "RETIRO", regex=False
+    )
+    df["tipo_transaccion"] = df["tipo_transaccion"].str.strip().str.upper()
+    df["cliente_id"] = df["cliente_id"].str.strip()
+
+    print("value_counts de tipo_transaccion despues de la limpieza: ")
+    print(df["tipo_transaccion"].value_counts())
+
+    return df
+
+
+df = clean_text_columns(df)
 
 ## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
 
