@@ -7,10 +7,6 @@ import pandas as pd
 
 df = pd.read_csv("data/transacciones_novapay.csv")
 
-# Dimensiones originales para comparar en el resumen final
-original_rows = df.shape[0]
-original_columns = df.shape[1]
-
 ## INSPECCIÓN INICIAL - rama feature/initial-inspection
 
 
@@ -212,7 +208,7 @@ df = handle_nulls(df)
 ## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
 
 
-def clean_data(df):
+def run_cleaning_pipeline(df):
     df = initial_inspection(df)
     df = remove_duplicates(df)
     df = clean_text_columns(df)
