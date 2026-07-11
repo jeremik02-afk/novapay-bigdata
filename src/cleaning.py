@@ -166,38 +166,42 @@ def handle_nulls(df):
     print("PASO 6 — TRATAMIENTO DE VALORES NULOS")
     print("=" * 70)
 
-    # columna monto
     print(f"\nFilas antes de dropna: ", len(df))
 
+    # Valores antes
     null_amount = df["monto"].isnull().sum()
-    print(f"\nNulos en columna 'monto': {null_amount}")
+    null_commission = df["comision"].isnull().sum()
+    null_paymenth_metod = df["metodo_pago"].isnull().sum()
 
+    print(f"\nNulos en columna 'monto' antes: {null_amount}")
+    print(f"\nNulos en columna 'comision' antes: {null_commission}")
+    print(f"\nNulos en columna 'metodo_pago' antes: {null_paymenth_metod} ")
+
+    # columna monto
     df = df.dropna(subset=["monto"]).reset_index(drop=True)
     null_amount_after = df["monto"].isnull().sum()
-    print(f"\nFilas después de dropna: ", len(df))
-    print(f"\nNulos en columna 'monto' después de dropna: {null_amount_after}")
 
-    # columna comision
-    null_comission = df["comision"].isnull().sum()
-    print(f"\nNulos en columna 'comision': {null_comission}")
-
+    # Limpieza columna comision
     df["comision"] = df["comision"].fillna(
         df.groupby("tipo_transaccion")["comision"].transform("median")
     )
 
-    null_comission_after = df["comision"].isnull().sum()
-    print(f"\nNulos en comision después: {null_comission_after}")
-    print("Ejemplos:")
-    print(df["comision"].head(10))
+    null_commission_after = df["comision"].isnull().sum()
 
     # columna metodo_pago
-    null_transaction_type = df["metodo_pago"].isnull().sum()
-    print(f"\nNulos en columna 'metodo_pago' antes: {null_transaction_type} ")
-
     df["metodo_pago"] = df["metodo_pago"].fillna("NOT_SPECIFIED")
+    null_paymenth_metod_after = df["metodo_pago"].isnull().sum()
 
-    null_transaction_type_after = df["metodo_pago"].isnull().sum()
-    print(f"\nNulos en columna 'metodo_pago' después: {null_transaction_type_after}")
+    # Valores después
+    print("-" * 70)
+    print(f"\nFilas después de dropna: ", len(df))
+    print(f"\nNulos en columna 'monto' después de dropna: {null_amount_after}")
+    print(f"\nNulos en comision después: {null_commission_after}")
+    print("Ejemplos:")
+    print(df["comision"].head(5))
+    print(f"\nNulos en columna 'metodo_pago' después: {null_paymenth_metod_after}")
+    print("Ejemplos:")
+    print(df["metodo_pago"].head(5))
 
     return df
 
