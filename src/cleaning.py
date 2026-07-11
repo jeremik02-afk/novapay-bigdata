@@ -190,7 +190,14 @@ def handle_nulls(df):
     print("Ejemplos:")
     print(df["comision"].head(10))
 
-    # columna metodo_pagos
+    # columna metodo_pago
+    null_transaction_type = df["metodo_pago"].isnull().sum()
+    print(f"\nNulos en columna 'metodo_pago' antes: {null_transaction_type} ")
+
+    df["metodo_pago"] = df["metodo_pago"].fillna("NOT_SPECIFIED")
+
+    null_transaction_type_after = df["metodo_pago"].isnull().sum()
+    print(f"\nNulos en columna 'metodo_pago' después: {null_transaction_type_after}")
 
     return df
 
