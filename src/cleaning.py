@@ -170,14 +170,25 @@ def handle_nulls(df):
     print(f"\nFilas antes de dropna: ", len(df))
 
     null_amount = df["monto"].isnull().sum()
-    print(f"\nFilas con nulos en columna 'monto': {null_amount}")
+    print(f"\nNulos en columna 'monto': {null_amount}")
 
     df = df.dropna(subset=["monto"]).reset_index(drop=True)
     null_amount_after = df["monto"].isnull().sum()
     print(f"\nFilas después de dropna: ", len(df))
-    print(
-        f"\nFilas con nulos en columna 'monto' después de dropna: {null_amount_after}"
+    print(f"\nNulos en columna 'monto' después de dropna: {null_amount_after}")
+
+    # columna comision
+    null_comission = df["comision"].isnull().sum()
+    print(f"\nNulos en columna 'comision': {null_comission}")
+
+    df["comision"] = df["comision"].fillna(
+        df.groupby("tipo_transaccion")["comision"].transform("median")
     )
+
+    null_comission_after = df["comision"].isnull().sum()
+    print(f"\nNulos en comision después: {null_comission_after}")
+    print("Ejemplos:")
+    print(df["comision"].head(10))
 
     return df
 
