@@ -2,3 +2,27 @@
 
 def generate_analysis(df):
     pass
+
+
+## TASA DE RECHAZO POR CANAL - insumo para Power BI
+
+
+def rejection_rate_by_channel(df):
+    rejected_by_channel = df.groupby("canal")["estado"].apply(
+        lambda estado: (estado == "RECHAZADA").mean() * 100
+    )
+
+    summary_df = (
+        rejected_by_channel.reset_index()
+        .rename(columns={"canal": "channel", "estado": "rejection_rate"})
+        .sort_values("rejection_rate", ascending=False)
+        .reset_index(drop=True)
+    )
+
+    return summary_df
+
+
+def export_summary(df, path):
+    summary_df = rejection_rate_by_channel(df)
+    summary_df.to_csv(path, index=False)
+    return summary_df
