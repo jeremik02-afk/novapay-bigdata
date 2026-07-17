@@ -1,0 +1,49 @@
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+sys.path.append(str(Path(__file__).resolve().parent.parent / "src"))
+
+from transformation import classify_amount, create_amount_range, create_quarter
+
+
+@pytest.mark.parametrize(
+    "amount,expected_range",
+    [
+        (10, "LOW"),
+        (50, "MEDIUM"),
+        (499.99, "MEDIUM"),
+        (500, "HIGH"),
+        (3000, "HIGH"),
+    ],
+)
+def test_classify_amount_returns_expected_range(amount, expected_range):
+    assert classify_amount(amount) == expected_range
+
+
+def test_create_quarter_adds_quarter_column_as_q_year_string():
+    raw_transactions_df = pd.DataFrame(
+        {
+            "date": pd.to_datetime(["2025-02-11", "2025-06-01", "2025-11-30"]),
+        }
+    )
+
+    transformed_df = create_quarter(raw_transactions_df)
+
+    assert transformed_df["quarter"].tolist() == ["Q1-2025", "Q2-2025", "Q4-2025"]
+
+
+def test_create_amount_range_applies_classify_amount_to_amount_column():
+    raw_transactions_df = pd.DataFrame({"amount": [10, 50, 499.99, 500, 3000]})
+
+    transformed_df = create_amount_range(raw_transactions_df)
+
+    assert transformed_df["amount_range"].tolist() == [
+        "LOW",
+        "MEDIUM",
+        "MEDIUM",
+        "HIGH",
+        "HIGH",
+    ]
