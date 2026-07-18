@@ -6,7 +6,13 @@ import pytest
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "src"))
 
-from transformation import classify_amount, create_amount_range, create_quarter
+from transformation import (
+    classify_amount,
+    create_amount_range,
+    create_commission_pct,
+    create_high_value_flag,
+    create_quarter,
+)
 
 
 @pytest.mark.parametrize(
@@ -47,3 +53,25 @@ def test_create_amount_range_applies_classify_amount_to_amount_column():
         "HIGH",
         "HIGH",
     ]
+
+
+def test_create_commission_pct_computes_rounded_percentage_and_handles_zero_amount():
+    raw_transactions_df = pd.DataFrame({"commission": [2, 5], "amount": [400, 0]})
+
+    transformed_df = create_commission_pct(raw_transactions_df)
+
+    assert transformed_df["commission_percentage"].tolist() == [0.50, 0.0]
+
+
+def test_create_high_value_flag_is_true_only_for_completed_and_high_amount():
+    raw_transactions_df = pd.DataFrame(
+        {
+            "amount": [600, 600],
+            "status": ["COMPLETED", "PENDING"],
+        }
+    )
+
+    transformed_df = create_high_value_flag(raw_transactions_df)
+
+    assert transformed_df["is_high_value_transaction"].tolist() == [True, False]
+    assert transformed_df["is_high_value_transaction"].dtype == bool
