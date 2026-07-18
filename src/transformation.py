@@ -1,5 +1,8 @@
 ## Aquí se va a desarrollar la Tarea 2 - Transformación y enriquecimiento de columnas (Python). VER PDF DE EXAMEN FINAL PARA VER LOS PASOS.
 
+import numpy as np
+
+
 def transform_data (df):
 
     pass
@@ -30,5 +33,26 @@ def classify_amount(amount):
 
 def create_amount_range(df):
     df["amount_range"] = df["amount"].apply(classify_amount)
+
+    return df
+
+
+## COLUMNA COMMISSION_PERCENTAGE - insumo para identificar transacciones rentables
+
+
+def create_commission_pct(df):
+    commission_pct = (df["commission"] / df["amount"] * 100).round(2)
+    df["commission_percentage"] = np.where(df["amount"] != 0, commission_pct, 0.0)
+
+    return df
+
+
+## COLUMNA IS_HIGH_VALUE_TRANSACTION - insumo para identificar transacciones de alto impacto
+
+
+def create_high_value_flag(df):
+    df["is_high_value_transaction"] = (df["amount"] >= 500) & (
+        df["status"] == "COMPLETED"
+    )
 
     return df
