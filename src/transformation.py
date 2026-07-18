@@ -56,3 +56,15 @@ def create_high_value_flag(df):
     )
 
     return df
+
+
+## PIPELINE DE TRANSFORMACIÓN - función compuesta para enriquecer el dataset limpio
+
+
+def run_transformation_pipeline(df):
+    df = create_quarter(df)
+    df = create_amount_range(df)
+    df = create_commission_pct(df)
+    df = create_high_value_flag(df)
+
+    return df
