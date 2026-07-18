@@ -12,6 +12,7 @@ from transformation import (
     create_commission_pct,
     create_high_value_flag,
     create_quarter,
+    run_transformation_pipeline,
 )
 
 
@@ -75,3 +76,55 @@ def test_create_high_value_flag_is_true_only_for_completed_and_high_amount():
 
     assert transformed_df["is_high_value_transaction"].tolist() == [True, False]
     assert transformed_df["is_high_value_transaction"].dtype == bool
+
+
+def test_run_transformation_pipeline_enriches_clean_dataset_with_four_derived_columns():
+    clean_transactions_df = pd.DataFrame(
+        {
+            "id_transaccion": [1, 2, 3],
+            "date": pd.to_datetime(["2025-02-11", "2025-06-01", "2025-11-30"]),
+            "cliente_id": ["CLI1", "CLI2", "CLI3"],
+            "tipo_transaccion": ["DEPOSITO", "RETIRO", "PAGO"],
+            "canal": ["WEB", "APP", "ATM"],
+            "amount": [10, 600, 3000],
+            "commission": [1, 5, 0],
+            "provincia": ["Panama", "Herrera", "Cocle"],
+            "status": ["COMPLETED", "COMPLETED", "PENDING"],
+            "metodo_pago": ["BILLETERA_DIGITAL", "TARJETA", "EFECTIVO"],
+        }
+    )
+
+    transformed_df = run_transformation_pipeline(clean_transactions_df)
+
+    assert transformed_df.shape[1] == 14
+
+    derived_columns = [
+        "quarter",
+        "amount_range",
+        "commission_percentage",
+        "is_high_value_transaction",
+    ]
+    assert transformed_df[derived_columns].isnull().sum().sum() == 0
+
+
+def test_run_transformation_pipeline_translates_spanish_columns_and_status_values():
+    clean_transactions_df = pd.DataFrame(
+        {
+            "id_transaccion": [1, 2, 3],
+            "fecha": pd.to_datetime(["2025-02-11", "2025-06-01", "2025-11-30"]),
+            "cliente_id": ["CLI1", "CLI2", "CLI3"],
+            "tipo_transaccion": ["DEPOSITO", "RETIRO", "PAGO"],
+            "canal": ["WEB", "APP", "ATM"],
+            "monto": [10, 600, 3000],
+            "comision": [1, 5, 0],
+            "provincia": ["Panama", "Herrera", "Cocle"],
+            "estado": ["COMPLETADA", "COMPLETADA", "PENDIENTE"],
+            "metodo_pago": ["BILLETERA_DIGITAL", "TARJETA", "EFECTIVO"],
+        }
+    )
+
+    transformed_df = run_transformation_pipeline(clean_transactions_df)
+
+    assert transformed_df.shape[1] == 14
+    assert transformed_df["status"].tolist() == ["COMPLETED", "COMPLETED", "PENDING"]
+    assert transformed_df["is_high_value_transaction"].tolist() == [False, True, False]
