@@ -62,6 +62,18 @@ def create_high_value_flag(df):
 
 
 def run_transformation_pipeline(df):
+    df = df.rename(
+        columns={
+            "fecha": "date",
+            "monto": "amount",
+            "comision": "commission",
+            "estado": "status",
+        }
+    )
+    df["status"] = df["status"].map(
+        {"COMPLETADA": "COMPLETED", "RECHAZADA": "REJECTED", "PENDIENTE": "PENDING"}
+    ).fillna(df["status"])
+
     df = create_quarter(df)
     df = create_amount_range(df)
     df = create_commission_pct(df)
