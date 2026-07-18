@@ -26,3 +26,14 @@ def export_summary(df, path):
     summary_df = rejection_rate_by_channel(df)
     summary_df.to_csv(path, index=False)
     return summary_df
+
+
+def province_summary(df):
+    summary = df.groupby('province').agg(
+        total_transactions=('amount', 'count'),
+        avg_amount=('amount', 'mean'),
+        total_amount=('amount', 'sum')
+    ).reset_index().sort_values('total_amount', ascending=False)
+
+    print(summary.head(3))
+    return summary
