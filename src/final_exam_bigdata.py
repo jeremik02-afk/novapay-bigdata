@@ -53,6 +53,9 @@ def main():
     # Exportación del archivo limpio
     df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
 
+    # Pipeline analysis
+    df = run_analysis_pipeline(df)
+
 
 # añadir mencion de csv rejection rate
 
