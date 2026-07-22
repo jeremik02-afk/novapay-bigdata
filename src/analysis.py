@@ -38,6 +38,7 @@ def province_summary(df):
         .sort_values("total_amount", ascending=False)
     )
 
+    print("Top 3 provincias por monto total:")
     print(summary.head(3))
     return summary
 
@@ -54,13 +55,13 @@ def pivot_type_channel(df):
     return tabla
 
 
-def generate_analysis(df):
+def analysis(df):
     rejection_rate_by_channel(df)
-    export_summary(df, "output/rejection_summary.csv")
+    export_summary(df, "output/channel_summary.csv")
     province_summary(df)
     pivot_type_channel(df)
 
     return df
 
 
-df = generate_analysis(df)
+df = analysis(df)
