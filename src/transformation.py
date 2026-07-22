@@ -6,8 +6,8 @@ import numpy as np
 
 
 def create_quarter(df):
-    df["quarter"] = (
-        "Q" + df["date"].dt.quarter.astype(str) + "-" + df["date"].dt.year.astype(str)
+    df["trimestre"] = (
+        "Q" + df["fecha"].dt.quarter.astype(str) + "-" + df["fecha"].dt.year.astype(str)
     )
 
     return df
@@ -18,15 +18,15 @@ def create_quarter(df):
 
 def classify_amount(amount):
     if amount < 50:
-        return "LOW"
+        return "BAJO"
     elif amount < 500:
-        return "MEDIUM"
+        return "MEDIO"
     else:
-        return "HIGH"
+        return "ALTO"
 
 
 def create_amount_range(df):
-    df["amount_range"] = df["amount"].apply(classify_amount)
+    df["monto_rango"] = df["monto"].apply(classify_amount)
 
     return df
 
@@ -35,8 +35,8 @@ def create_amount_range(df):
 
 
 def create_commission_pct(df):
-    commission_pct = (df["commission"] / df["amount"] * 100).round(2)
-    df["commission_percentage"] = np.where(df["amount"] != 0, commission_pct, 0.0)
+    commission_pct = (df["comision"] / df["monto"] * 100).round(2)
+    df["porcentaje_de_comision"] = np.where(df["monto"] != 0, commission_pct, 0.0)
 
     return df
 
@@ -45,8 +45,8 @@ def create_commission_pct(df):
 
 
 def create_high_value_flag(df):
-    df["is_high_value_transaction"] = (df["amount"] >= 500) & (
-        df["status"] == "COMPLETED"
+    df["transaccion_de_alto_valor"] = (df["monto"] >= 500) & (
+        df["estado"] == "COMPLETADA"
     )
 
     return df
