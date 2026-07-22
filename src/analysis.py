@@ -51,7 +51,7 @@ def pivot_type_channel(df):
     return tabla
 
 
-def analysis(df):
+def run_analysis_pipeline(df):
     rejection_rate_by_channel(df)
     export_summary(df, "output/channel_summary.csv")
     province_summary(df)
