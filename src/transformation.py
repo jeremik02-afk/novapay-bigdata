@@ -2,12 +2,6 @@
 
 import numpy as np
 
-
-def transform_data (df):
-
-    pass
-
-
 ## COLUMNA QUARTER - insumo para segmentación en Power BI
 
 
@@ -70,9 +64,13 @@ def run_transformation_pipeline(df):
             "estado": "status",
         }
     )
-    df["status"] = df["status"].map(
-        {"COMPLETADA": "COMPLETED", "RECHAZADA": "REJECTED", "PENDIENTE": "PENDING"}
-    ).fillna(df["status"])
+    df["status"] = (
+        df["status"]
+        .map(
+            {"COMPLETADA": "COMPLETED", "RECHAZADA": "REJECTED", "PENDIENTE": "PENDING"}
+        )
+        .fillna(df["status"])
+    )
 
     df = create_quarter(df)
     df = create_amount_range(df)
