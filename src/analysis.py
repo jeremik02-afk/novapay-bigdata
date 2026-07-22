@@ -1,9 +1,5 @@
 import pandas as pd
 
-df = pd.read_csv("data/transacciones_novapay.csv")
-
-## TASA DE RECHAZO POR CANAL - insumo para Power BI
-
 
 def rejection_rate_by_channel(df):
     rejected_by_channel = df.groupby("canal")["estado"].apply(
@@ -62,6 +58,3 @@ def analysis(df):
     pivot_type_channel(df)
 
     return df
-
-
-df = analysis(df)
