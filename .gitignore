@@ -4,3 +4,6 @@ __pycache__/
 .env
 *.zip
 .ipynb_checkpoints/
+
+#carpetas
+output/

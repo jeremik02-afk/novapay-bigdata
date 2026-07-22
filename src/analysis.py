@@ -1,8 +1,6 @@
-## Aquí se va a desarrollar la Tarea 3 - Análisis con groupby() y resumen ejecutivo (Python). VER PDF DE EXAMEN FINAL PARA VER LOS PASOS.
+import pandas as pd
 
-def generate_analysis(df):
-    pass
-
+df = pd.read_csv("data/transacciones_novapay.csv")
 
 ## TASA DE RECHAZO POR CANAL - insumo para Power BI
 
@@ -29,11 +27,41 @@ def export_summary(df, path):
 
 
 def province_summary(df):
-    summary = df.groupby('province').agg(
-        total_transactions=('amount', 'count'),
-        avg_amount=('amount', 'mean'),
-        total_amount=('amount', 'sum')
-    ).reset_index().sort_values('total_amount', ascending=False)
+    summary = (
+        df.groupby("provincia")
+        .agg(
+            total_transactions=("monto", "count"),
+            avg_amount=("monto", "mean"),
+            total_amount=("monto", "sum"),
+        )
+        .reset_index()
+        .sort_values("total_amount", ascending=False)
+    )
 
+    print("Top 3 provincias por monto total:")
     print(summary.head(3))
     return summary
+
+
+def pivot_type_channel(df):
+    tabla = pd.pivot_table(
+        df,
+        index="tipo_transaccion",
+        columns="canal",
+        values=df.columns[0],
+        aggfunc="count",
+    )
+    print(tabla.to_string())
+    return tabla
+
+
+def analysis(df):
+    rejection_rate_by_channel(df)
+    export_summary(df, "output/channel_summary.csv")
+    province_summary(df)
+    pivot_type_channel(df)
+
+    return df
+
+
+df = analysis(df)
