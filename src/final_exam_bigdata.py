@@ -26,16 +26,16 @@ def main():
     print("\nDataset después de transformación:")
     print(df.shape)
 
-    print("\n--- Primeras 5 filas de QUARTER ---")
+    print("\n--- Primeras 5 filas de TRIMESTRE ---")
     print(df["trimestre"].head())
 
-    print("\n--- Primeras 5 filas de AMOUNT_RANGE ---")
+    print("\n--- Primeras 5 filas de MONTO_RANGO ---")
     print(df["monto_rango"].head())
 
-    print("\n--- Primeras 5 filas de COMMISSION_PERCENTAGE ---")
+    print("\n--- Primeras 5 filas de PORCENTAJE_DE_COMISION ---")
     print(df["porcentaje_de_comision"].head())
 
-    print("\n--- Primeras 5 filas de IS_HIGH_VALUE_TRANSACTION ---")
+    print("\n--- Primeras 5 filas de TRANSACCION_DE_ALTO_VALOR ---")
     print(df["transaccion_de_alto_valor"].head())
 
     print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")

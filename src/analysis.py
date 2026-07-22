@@ -34,7 +34,7 @@ def province_summary(df):
         .sort_values("monto_total", ascending=False)
     )
 
-    print("Top 3 provincias por monto total:")
+    print("\n--- Top 3 provincias por monto total ---")
     print(summary.head(3))
     return summary
 
@@ -47,6 +47,8 @@ def pivot_type_channel(df):
         values="id_transaccion",
         aggfunc="count",
     )
+
+    print("\n--- Tabla cruzada de tipos de transacción por canal ---")
     print(tabla.to_string())
     return tabla
 
