@@ -1,10 +1,6 @@
-## Aquí se van a importar los módulos cleaning, transformation y analysis y tiene una función `main()` que ejecuta el pipeline en orden.
-
 import pandas as pd
 
-from analysis import generate_analysis
 from cleaning import run_cleaning_pipeline
-from transformation import transform_data
 
 
 def main():
@@ -16,8 +12,10 @@ def main():
     original_columns = df.shape[1]
 
     df = run_cleaning_pipeline(df)
-    df = transform_data(df)
-    df = generate_analysis(df)
+
+    print("\nDataset después de limpieza:")
+    print(df.shape)
+    print(df.head())
 
 
 if __name__ == "__main__":
