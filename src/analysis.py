@@ -8,8 +8,8 @@ def rejection_rate_by_channel(df):
 
     summary_df = (
         rejected_by_channel.reset_index()
-        .rename(columns={"canal": "channel", "estado": "rejection_rate"})
-        .sort_values("rejection_rate", ascending=False)
+        .rename(columns={"estado": "tasa_rechazo"})
+        .sort_values("tasa_rechazo", ascending=False)
         .reset_index(drop=True)
     )
 
@@ -44,7 +44,7 @@ def pivot_type_channel(df):
         df,
         index="tipo_transaccion",
         columns="canal",
-        values=df.columns[0],
+        values="id_transaccion",
         aggfunc="count",
     )
     print(tabla.to_string())
