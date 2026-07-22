@@ -1,9 +1,5 @@
 import pandas as pd
 
-df = pd.read_csv("data/transacciones_novapay.csv")
-
-## TASA DE RECHAZO POR CANAL - insumo para Power BI
-
 
 def rejection_rate_by_channel(df):
     rejected_by_channel = df.groupby("canal")["estado"].apply(
@@ -12,8 +8,8 @@ def rejection_rate_by_channel(df):
 
     summary_df = (
         rejected_by_channel.reset_index()
-        .rename(columns={"canal": "channel", "estado": "rejection_rate"})
-        .sort_values("rejection_rate", ascending=False)
+        .rename(columns={"estado": "tasa_rechazo"})
+        .sort_values("tasa_rechazo", ascending=False)
         .reset_index(drop=True)
     )
 
@@ -30,15 +26,15 @@ def province_summary(df):
     summary = (
         df.groupby("provincia")
         .agg(
-            total_transactions=("monto", "count"),
-            avg_amount=("monto", "mean"),
-            total_amount=("monto", "sum"),
+            total_transacciones=("monto", "count"),
+            monto_promedio=("monto", "mean"),
+            monto_total=("monto", "sum"),
         )
         .reset_index()
-        .sort_values("total_amount", ascending=False)
+        .sort_values("monto_total", ascending=False)
     )
 
-    print("Top 3 provincias por monto total:")
+    print("\n--- Top 3 provincias por monto total ---")
     print(summary.head(3))
     return summary
 
@@ -48,20 +44,19 @@ def pivot_type_channel(df):
         df,
         index="tipo_transaccion",
         columns="canal",
-        values=df.columns[0],
+        values="id_transaccion",
         aggfunc="count",
     )
+
+    print("\n--- Tabla cruzada de tipos de transacción por canal ---")
     print(tabla.to_string())
     return tabla
 
 
-def analysis(df):
+def run_analysis_pipeline(df):
     rejection_rate_by_channel(df)
     export_summary(df, "output/channel_summary.csv")
     province_summary(df)
     pivot_type_channel(df)
 
     return df
-
-
-df = analysis(df)
