@@ -1,5 +1,6 @@
 import pandas as pd
 
+from analysis import run_analysis_pipeline
 from cleaning import run_cleaning_pipeline
 from transformation import run_transformation_pipeline
 
@@ -12,12 +13,14 @@ def main():
     original_rows = df.shape[0]
     original_columns = df.shape[1]
 
+    # Pipeline cleaning
     df = run_cleaning_pipeline(df)
 
     print("\nDataset después de limpieza:")
     print(df.shape)
     print(df.head())
 
+    # Pipeline transformation
     df = run_transformation_pipeline(df)
 
     print("\nDataset después de transformación:")
@@ -46,6 +49,9 @@ def main():
             ]
         ].head()
     )
+
+    # Exportación del archivo limpio
+    df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
 
 
 # añadir mencion de csv rejection rate
