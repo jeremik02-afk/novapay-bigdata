@@ -48,5 +48,7 @@ def main():
     )
 
 
+# añadir mencion de csv rejection rate
+
 if __name__ == "__main__":
     main()
