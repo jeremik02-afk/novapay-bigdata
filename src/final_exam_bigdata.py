@@ -14,6 +14,10 @@ def main():
     original_columns = df.shape[1]
 
     # Pipeline cleaning
+    print("=" * 70)
+    print("CLEANING PIPELINE")
+    print("=" * 70)
+
     df = run_cleaning_pipeline(df)
 
     print("\nDataset después de limpieza:")
@@ -22,6 +26,10 @@ def main():
 
     # Pipeline transformation
     df = run_transformation_pipeline(df)
+
+    print("=" * 70)
+    print("TRANSFORMATION PIPELINE")
+    print("=" * 70)
 
     print("\nDataset después de transformación:")
     print(df.shape)
@@ -53,11 +61,17 @@ def main():
     # Exportación del archivo limpio
     df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
 
+    print("\nSe exportó el dataset limpio a la carpeta output.")
+    print("Se exportó el resumen de la tasa de rechazo a la carpeta output.")
+
     # Pipeline analysis
+    print("=" * 70)
+    print("ANALYSIS PIPELINE")
+    print("=" * 70)
+    print("\nSe exportó el resumen de la tasa de rechazo a la carpeta output.")
+
     df = run_analysis_pipeline(df)
 
-
-# añadir mencion de csv rejection rate
 
 if __name__ == "__main__":
     main()
