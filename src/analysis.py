@@ -26,12 +26,12 @@ def province_summary(df):
     summary = (
         df.groupby("provincia")
         .agg(
-            total_transactions=("monto", "count"),
-            avg_amount=("monto", "mean"),
-            total_amount=("monto", "sum"),
+            total_transacciones=("monto", "count"),
+            monto_promedio=("monto", "mean"),
+            monto_total=("monto", "sum"),
         )
         .reset_index()
-        .sort_values("total_amount", ascending=False)
+        .sort_values("monto_total", ascending=False)
     )
 
     print("Top 3 provincias por monto total:")
