@@ -65,6 +65,8 @@ def remove_duplicates(df):
 
 def clean_text_columns(df):
 
+    df = df.copy()
+
     print("=" * 70)
     print("PASO 3 — NORMALIZACIÓN DE COLUMNAS DE TEXTO")
     print("=" * 70)
@@ -88,6 +90,8 @@ def clean_text_columns(df):
 
 
 def clean_amount(df):
+
+    df = df.copy()
 
     print("=" * 70)
     print("PASO 4 — CONVERSIÓN Y VALIDACIÓN DE MONTO")
@@ -118,6 +122,8 @@ def clean_amount(df):
 
 def clean_date(df):
 
+    df = df.copy()
+
     print("=" * 70)
     print("PASO 5 — CONVERSIÓN Y VALIDACIÓN DE FECHA")
     print("=" * 70)
@@ -144,6 +150,8 @@ def clean_date(df):
 
 
 def handle_nulls(df):
+
+    df = df.copy()
 
     print("=" * 70)
     print("PASO 6 — TRATAMIENTO DE VALORES NULOS")
