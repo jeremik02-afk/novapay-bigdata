@@ -40,6 +40,21 @@ class MongoLoader:
 
         self.collection.create_index([("provincia", ASCENDING), ("estado", ASCENDING)])
 
+    def aggregate_by_province(self):
+
+        pipeline = [
+            {
+                "$group": {
+                    "_id": "$provincia",
+                    "total_transactions": {"$sum": 1},
+                    "total_amount": {"$sum": "$monto"},
+                }
+            },
+            {"$sort": {"total_amount": -1}},
+        ]
+
+        return list(self.collection.aggregate(pipeline))
+
 
 if __name__ == "__main__":
 
