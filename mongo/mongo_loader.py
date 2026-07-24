@@ -55,6 +55,20 @@ class MongoLoader:
 
         return list(self.collection.aggregate(pipeline))
 
+    def aggregate_completed_by_type(self):
+
+        pipeline = [
+            {"$match": {"estado": "COMPLETADA"}},
+            {
+                "$group": {
+                    "_id": "$tipo_transaccion",
+                    "total_amount": {"$sum": "$monto"},
+                }
+            },
+        ]
+
+        return list(self.collection.aggregate(pipeline))
+
 
 if __name__ == "__main__":
 
