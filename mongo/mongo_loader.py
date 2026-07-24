@@ -93,3 +93,13 @@ if __name__ == "__main__":
 
     print("\n--- Índices creados ---")
     print(loader.collection.index_information())
+
+    print("\n--- Transaciones por provincia")
+    province_results = loader.aggregate_by_province()
+    for doc in province_results:
+        print(doc)
+
+    print("\n--- Monto por tipo de transacción completada")
+    type_results = loader.aggregate_completed_by_type()
+    for doc in type_results:
+        print(doc)
