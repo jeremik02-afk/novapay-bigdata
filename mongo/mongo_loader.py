@@ -40,6 +40,35 @@ class MongoLoader:
 
         self.collection.create_index([("provincia", ASCENDING), ("estado", ASCENDING)])
 
+    def aggregate_by_province(self):
+
+        pipeline = [
+            {
+                "$group": {
+                    "_id": "$provincia",
+                    "total_transactions": {"$sum": 1},
+                    "total_amount": {"$sum": "$monto"},
+                }
+            },
+            {"$sort": {"total_amount": -1}},
+        ]
+
+        return list(self.collection.aggregate(pipeline))
+
+    def aggregate_completed_by_type(self):
+
+        pipeline = [
+            {"$match": {"estado": "COMPLETADA"}},
+            {
+                "$group": {
+                    "_id": "$tipo_transaccion",
+                    "total_amount": {"$sum": "$monto"},
+                }
+            },
+        ]
+
+        return list(self.collection.aggregate(pipeline))
+
 
 if __name__ == "__main__":
 
@@ -64,3 +93,13 @@ if __name__ == "__main__":
 
     print("\n--- Índices creados ---")
     print(loader.collection.index_information())
+
+    print("\n--- Transaciones por provincia")
+    province_results = loader.aggregate_by_province()
+    for doc in province_results:
+        print(doc)
+
+    print("\n--- Monto por tipo de transacción completada")
+    type_results = loader.aggregate_completed_by_type()
+    for doc in type_results:
+        print(doc)
