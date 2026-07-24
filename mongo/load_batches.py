@@ -1,8 +1,7 @@
 import os
 
-import pandas as pd
 from dotenv import load_dotenv
-from pymongo import ASCENDING, MongoClient
+from pymongo import MongoClient
 
 load_dotenv()
 
@@ -22,6 +21,7 @@ class MongoLoader:
         print("Conexión establecida correctamente.")
 
     def load_in_batches(self, df, batch_size=25000):
+
         total = len(df)
 
         for start in range(0, total, batch_size):
@@ -34,43 +34,10 @@ class MongoLoader:
 
             print(f"Insertados {start + len(docs)} / {total} documentos")
 
-    def create_indexes(self):
-
-        self.collection.create_index([("cliente_id", ASCENDING)])
-
-        self.collection.create_index([("provincia", ASCENDING), ("estado", ASCENDING)])
-
-    def aggregate_by_province(self):
-
-        pipeline = [
-            {
-                "$group": {
-                    "_id": "$provincia",
-                    "total_transactions": {"$sum": 1},
-                    "total_amount": {"$sum": "$monto"},
-                }
-            },
-            {"$sort": {"total_amount": -1}},
-        ]
-
-        return list(self.collection.aggregate(pipeline))
-
-    def aggregate_completed_by_type(self):
-
-        pipeline = [
-            {"$match": {"estado": "COMPLETADA"}},
-            {
-                "$group": {
-                    "_id": "$tipo_transaccion",
-                    "total_amount": {"$sum": "$monto"},
-                }
-            },
-        ]
-
-        return list(self.collection.aggregate(pipeline))
-
 
 if __name__ == "__main__":
+
+    import pandas as pd
 
     df = pd.read_csv("output/clean_transactions.csv")
 
@@ -83,23 +50,8 @@ if __name__ == "__main__":
 
     loader.load_in_batches(df, batch_size=25000)
 
-    loader.create_indexes()
-
-    print("\n================= RESUMEN FINAL =================")
+    print("\n================ RESUMEN FINAL ================")
 
     print("\n--- Validación de carga ---")
     print("Filas en CSV:", len(df))
     print("Documentos en MongoDB:", loader.collection.count_documents({}))
-
-    print("\n--- Índices creados ---")
-    print(loader.collection.index_information())
-
-    print("\n--- Transaciones por provincia")
-    province_results = loader.aggregate_by_province()
-    for doc in province_results:
-        print(doc)
-
-    print("\n--- Monto por tipo de transacción completada")
-    type_results = loader.aggregate_completed_by_type()
-    for doc in type_results:
-        print(doc)
