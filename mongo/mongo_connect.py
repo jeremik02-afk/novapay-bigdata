@@ -19,3 +19,9 @@ class MongoLoader:
         self.collection = self.client["novapay_db"]["transactions"]
 
         print("Conexión establecida correctamente.")
+
+
+if __name__ == "__main__":
+
+    loader = MongoLoader()
+    loader.connect()
