@@ -16,6 +16,6 @@ class MongoLoader:
 
         self.client.admin.command("ping")
 
-        self.collection = self.client["novapay_db"]["transacciones"]
+        self.collection = self.client["novapay_db"]["transactions"]
 
         print("Conexión establecida correctamente.")
