@@ -22,8 +22,19 @@ class MongoLoader:
         self.collection = self.client["novapay_db"]["transactions"]
 
         print("Conexión establecida correctamente.")
-        
-    def load_in_batches(self, df, batch_size=25000)
+
+    def load_in_batches(self, df, batch_size=25000):
+        total = len(df)
+
+        for start in range(0, total, batch_size):
+
+            batch = df.iloc[start : start + batch_size]
+
+            docs = batch.to_dict(orient="records")
+
+            self.collection.insert_many(docs)
+
+            print(f"Insertados {start + len(docs)} / {total} documentos")
 
 
 if __name__ == "__main__":
