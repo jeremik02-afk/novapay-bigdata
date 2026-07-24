@@ -2,7 +2,7 @@ import os
 
 import pandas as pd
 from dotenv import load_dotenv
-from pymongo import MongoClient
+from pymongo import ASCENDING, MongoClient
 
 load_dotenv()
 
@@ -34,6 +34,12 @@ class MongoLoader:
 
             print(f"Insertados {start + len(docs)} / {total} documentos")
 
+    def create_indexes(self):
+
+        self.collection.create_index([("cliente_id", ASCENDING)])
+
+        self.collection.create_index([("provincia", ASCENDING), ("estado", ASCENDING)])
+
 
 if __name__ == "__main__":
 
@@ -48,8 +54,13 @@ if __name__ == "__main__":
 
     loader.load_in_batches(df, batch_size=25000)
 
+    loader.create_indexes()
+
     print("\n================= RESUMEN FINAL =================")
 
     print("\n--- Validación de carga ---")
     print("Filas en CSV:", len(df))
     print("Documentos en MongoDB:", loader.collection.count_documents({}))
+
+    print("\n--- Índices creados ---")
+    print(loader.collection.index_information())
