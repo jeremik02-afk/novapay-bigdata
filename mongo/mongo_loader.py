@@ -48,7 +48,7 @@ if __name__ == "__main__":
 
     loader.load_in_batches(df, batch_size=25000)
 
-    print("\n================ RESUMEN FINAL ================")
+    print("\n================= RESUMEN FINAL =================")
 
     print("\n--- Validación de carga ---")
     print("Filas en CSV:", len(df))
