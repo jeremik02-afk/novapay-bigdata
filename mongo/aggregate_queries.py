@@ -29,6 +29,24 @@ class MongoAggregate:
 
         return list(collection.aggregate(pipeline))
 
+    def find_high_value_transactions(self, collection):
+
+        query = {"amount": {"$gt": 500}, "status": "COMPLETED"}
+
+        projection = {
+            "_id": 0,
+            "client_id": 1,
+            "transaction_type": 1,
+            "amount": 1,
+            "province": 1,
+        }
+
+        cursor = (
+            collection.find(query, projection).sort("amount", -1).limit(10)
+        )
+
+        return list(cursor)
+
 
 if __name__ == "__main__":
 
@@ -52,4 +70,13 @@ if __name__ == "__main__":
     type_results = aggregate.aggregate_completed_by_type(loader.collection)
 
     for doc in type_results:
+        print(doc)
+
+    print("\n--- Top 10 transacciones de alto valor ---")
+
+    high_value_results = aggregate.find_high_value_transactions(
+        loader.collection
+    )
+
+    for doc in high_value_results:
         print(doc)
