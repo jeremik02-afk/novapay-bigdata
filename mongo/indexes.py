@@ -6,9 +6,11 @@ class MongoIndex:
 
     def create_indexes(self, collection):
 
-        collection.create_index([("cliente_id", ASCENDING)])
+        collection.create_index([("client_id", ASCENDING)])
 
-        collection.create_index([("provincia", ASCENDING), ("estado", ASCENDING)])
+        collection.create_index(
+            [("province", ASCENDING), ("status", ASCENDING)]
+        )
 
         print("Índices creados correctamente.")
 
