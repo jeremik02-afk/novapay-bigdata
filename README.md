@@ -59,6 +59,36 @@ Si el comando imprime `OK: entorno listo` sin errores, el entorno quedó correct
 
 Para salir del entorno virtual en cualquier momento, ejecuta `deactivate`.
 
+## Configuración de MongoDB
+
+Este proyecto lee la URI de conexión a MongoDB desde la variable de entorno
+`MONGO_URI`. Si no se define, se usa por defecto la conexión local
+(`mongodb://localhost:27017/`).
+
+### Configurar la variable de entorno
+
+**macOS / Linux:**
+```bash
+export MONGO_URI='mongodb+srv://usuario:password@host/'
+```
+
+**Windows (cmd):**
+```cmd
+set MONGO_URI=mongodb+srv://usuario:password@host/
+```
+
+**Windows (PowerShell):**
+```powershell
+$env:MONGO_URI='mongodb+srv://usuario:password@host/'
+```
+
+Reemplaza `usuario`, `password` y `host` con las credenciales reales de tu
+cluster de MongoDB Atlas (Database Access → connection string).
+
+**Importante:** nunca subas credenciales reales al repositorio. Usa esta
+variable de entorno localmente y variables protegidas de GitLab CI/CD
+(Settings → CI/CD → Variables) para el pipeline.
+
 ## Estructura del proyecto
 
 ```
