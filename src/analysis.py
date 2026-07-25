@@ -2,14 +2,14 @@ import pandas as pd
 
 
 def rejection_rate_by_channel(df):
-    rejected_by_channel = df.groupby("canal")["estado"].apply(
-        lambda estado: (estado == "RECHAZADA").mean() * 100
+    rejected_by_channel = df.groupby("channel")["status"].apply(
+        lambda status: (status == "REJECTED").mean() * 100
     )
 
     summary_df = (
         rejected_by_channel.reset_index()
-        .rename(columns={"estado": "tasa_rechazo"})
-        .sort_values("tasa_rechazo", ascending=False)
+        .rename(columns={"status": "rejection_rate"})
+        .sort_values("rejection_rate", ascending=False)
         .reset_index(drop=True)
     )
 
@@ -24,14 +24,14 @@ def export_summary(df, path):
 
 def province_summary(df):
     summary = (
-        df.groupby("provincia")
+        df.groupby("province")
         .agg(
-            total_transacciones=("monto", "count"),
-            monto_promedio=("monto", "mean"),
-            monto_total=("monto", "sum"),
+            total_transactions=("amount", "count"),
+            average_amount=("amount", "mean"),
+            total_amount=("amount", "sum"),
         )
         .reset_index()
-        .sort_values("monto_total", ascending=False)
+        .sort_values("total_amount", ascending=False)
     )
 
     print("\n--- Top 3 provincias por monto total ---")
@@ -42,9 +42,9 @@ def province_summary(df):
 def pivot_type_channel(df):
     tabla = pd.pivot_table(
         df,
-        index="tipo_transaccion",
-        columns="canal",
-        values="id_transaccion",
+        index="transaction_type",
+        columns="channel",
+        values="transaction_id",
         aggfunc="count",
     )
 
