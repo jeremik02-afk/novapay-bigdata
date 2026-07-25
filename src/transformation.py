@@ -2,12 +2,41 @@
 
 import numpy as np
 
+## TRADUCCIÓN DE COLUMNAS - alinea el dataset con el esquema en inglés de mongo/schema.md
+
+COLUMN_TRANSLATIONS = {
+    "id_transaccion": "transaction_id",
+    "fecha": "date",
+    "cliente_id": "client_id",
+    "tipo_transaccion": "transaction_type",
+    "canal": "channel",
+    "monto": "amount",
+    "comision": "commission",
+    "provincia": "province",
+    "estado": "status",
+    "metodo_pago": "payment_method",
+}
+
+STATUS_TRANSLATIONS = {
+    "COMPLETADA": "COMPLETED",
+    "PENDIENTE": "PENDING",
+    "RECHAZADA": "REJECTED",
+}
+
+
+def translate_columns(df):
+    df = df.rename(columns=COLUMN_TRANSLATIONS)
+    df["status"] = df["status"].replace(STATUS_TRANSLATIONS)
+
+    return df
+
+
 ## COLUMNA QUARTER - insumo para segmentación en Power BI
 
 
 def create_quarter(df):
-    df["trimestre"] = (
-        "Q" + df["fecha"].dt.quarter.astype(str) + "-" + df["fecha"].dt.year.astype(str)
+    df["quarter"] = (
+        "Q" + df["date"].dt.quarter.astype(str) + "-" + df["date"].dt.year.astype(str)
     )
 
     return df
@@ -18,15 +47,15 @@ def create_quarter(df):
 
 def classify_amount(amount):
     if amount < 50:
-        return "BAJO"
+        return "LOW"
     elif amount < 500:
-        return "MEDIO"
+        return "MEDIUM"
     else:
-        return "ALTO"
+        return "HIGH"
 
 
 def create_amount_range(df):
-    df["monto_rango"] = df["monto"].apply(classify_amount)
+    df["amount_range"] = df["amount"].apply(classify_amount)
 
     return df
 
@@ -35,8 +64,8 @@ def create_amount_range(df):
 
 
 def create_commission_pct(df):
-    commission_pct = (df["comision"] / df["monto"] * 100).round(2)
-    df["porcentaje_de_comision"] = np.where(df["monto"] != 0, commission_pct, 0.0)
+    commission_pct = (df["commission"] / df["amount"] * 100).round(2)
+    df["commission_percentage"] = np.where(df["amount"] != 0, commission_pct, 0.0)
 
     return df
 
@@ -45,8 +74,8 @@ def create_commission_pct(df):
 
 
 def create_high_value_flag(df):
-    df["transaccion_de_alto_valor"] = (df["monto"] >= 500) & (
-        df["estado"] == "COMPLETADA"
+    df["is_high_value_transaction"] = (df["amount"] >= 500) & (
+        df["status"] == "COMPLETED"
     )
 
     return df
@@ -57,6 +86,7 @@ def create_high_value_flag(df):
 
 def run_transformation_pipeline(df):
 
+    df = translate_columns(df)
     df = create_quarter(df)
     df = create_amount_range(df)
     df = create_commission_pct(df)

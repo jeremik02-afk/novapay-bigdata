@@ -35,25 +35,25 @@ def main():
     print(df.shape)
 
     print("\n--- Primeras 5 filas de TRIMESTRE ---")
-    print(df["trimestre"].head())
+    print(df["quarter"].head())
 
-    print("\n--- Primeras 5 filas de MONTO_RANGO ---")
-    print(df["monto_rango"].head())
+    print("\n--- Primeras 5 filas de RANGO DE MONTO ---")
+    print(df["amount_range"].head())
 
-    print("\n--- Primeras 5 filas de PORCENTAJE_DE_COMISION ---")
-    print(df["porcentaje_de_comision"].head())
+    print("\n--- Primeras 5 filas de PORCENTAJE DE COMISIÓN ---")
+    print(df["commission_percentage"].head())
 
-    print("\n--- Primeras 5 filas de TRANSACCION_DE_ALTO_VALOR ---")
-    print(df["transaccion_de_alto_valor"].head())
+    print("\n--- Primeras 5 filas de TRANSACCIÓN DE ALTO VALOR ---")
+    print(df["is_high_value_transaction"].head())
 
     print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")
     print(
         df[
             [
-                "trimestre",
-                "monto_rango",
-                "porcentaje_de_comision",
-                "transaccion_de_alto_valor",
+                "quarter",
+                "amount_range",
+                "commission_percentage",
+                "is_high_value_transaction",
             ]
         ].head()
     )

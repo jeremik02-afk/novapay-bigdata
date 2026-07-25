@@ -11,14 +11,14 @@ from analysis import export_summary, rejection_rate_by_channel
 def test_rejection_rate_by_channel_returns_percentage_sorted_desc():
     raw_transactions_df = pd.DataFrame(
         {
-            "canal": ["WEB", "WEB", "WEB", "WEB", "APP", "APP"],
-            "estado": [
-                "RECHAZADA",
-                "RECHAZADA",
-                "COMPLETADA",
-                "COMPLETADA",
-                "RECHAZADA",
-                "COMPLETADA",
+            "channel": ["WEB", "WEB", "WEB", "WEB", "APP", "APP"],
+            "status": [
+                "REJECTED",
+                "REJECTED",
+                "COMPLETED",
+                "COMPLETED",
+                "REJECTED",
+                "COMPLETED",
             ],
         }
     )
@@ -33,8 +33,8 @@ def test_rejection_rate_by_channel_returns_percentage_sorted_desc():
 def test_export_summary_writes_readable_csv_with_one_row_per_channel(tmp_path):
     raw_transactions_df = pd.DataFrame(
         {
-            "canal": ["WEB", "APP", "AGENTE", "ATM"],
-            "estado": ["RECHAZADA", "COMPLETADA", "PENDIENTE", "RECHAZADA"],
+            "channel": ["WEB", "APP", "AGENTE", "ATM"],
+            "status": ["REJECTED", "COMPLETED", "PENDING", "REJECTED"],
         }
     )
     output_path = tmp_path / "channel_summary.csv"

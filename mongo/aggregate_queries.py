@@ -5,9 +5,9 @@ class MongoAggregate:
         pipeline = [
             {
                 "$group": {
-                    "_id": "$provincia",
+                    "_id": "$province",
                     "total_transactions": {"$sum": 1},
-                    "total_amount": {"$sum": "$monto"},
+                    "total_amount": {"$sum": "$amount"},
                 }
             },
             {"$sort": {"total_amount": -1}},
@@ -18,11 +18,11 @@ class MongoAggregate:
     def aggregate_completed_by_type(self, collection):
 
         pipeline = [
-            {"$match": {"estado": "COMPLETADA"}},
+            {"$match": {"status": "COMPLETED"}},
             {
                 "$group": {
-                    "_id": "$tipo_transaccion",
-                    "total_amount": {"$sum": "$monto"},
+                    "_id": "$transaction_type",
+                    "total_amount": {"$sum": "$amount"},
                 }
             },
         ]
