@@ -1,15 +1,11 @@
-import os
-
 import pandas as pd
-from aggregate_queries import MongoAggregate
-from dotenv import load_dotenv
-from indexes import MongoIndex
-from load_batches import MongoLoader
-from pymongo import MongoClient
 
-from analysis import run_analysis_pipeline
-from cleaning import run_cleaning_pipeline
-from transformation import run_transformation_pipeline
+from mongo.aggregate_queries import MongoAggregate
+from mongo.indexes import MongoIndex
+from mongo.load_batches import MongoLoader
+from src.analysis import run_analysis_pipeline
+from src.cleaning import run_cleaning_pipeline
+from src.transformation import run_transformation_pipeline
 
 
 def main():

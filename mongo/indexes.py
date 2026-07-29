@@ -1,4 +1,3 @@
-from load_batches import MongoLoader
 from pymongo import ASCENDING
 
 
