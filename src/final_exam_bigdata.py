@@ -1,4 +1,11 @@
+import os
+
 import pandas as pd
+from aggregate_queries import MongoAggregate
+from dotenv import load_dotenv
+from indexes import MongoIndex
+from load_batches import MongoLoader
+from pymongo import MongoClient
 
 from analysis import run_analysis_pipeline
 from cleaning import run_cleaning_pipeline
@@ -11,7 +18,7 @@ def main():
     print("BIENVENIDO A NOVAPAY PANAMÁ")
     print("=" * 70)
 
-    option = input("\nDesea limpiar el dataset? (S/N): ").strip().upper()
+    option = input("\n¿Desea limpiar el dataset? (S/N): ").strip().upper()
 
     if option == "S":
 
@@ -68,7 +75,6 @@ def main():
         df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
 
         print("\nSe exportó el dataset limpio a la carpeta output.")
-        print("Se exportó el resumen de la tasa de rechazo a la carpeta output.")
 
         # Pipeline analysis
         print("\n")
@@ -82,6 +88,42 @@ def main():
     else:
         print("\nProceso cancelado")
         return
+
+    option = input("\n¿Desea subir el dataset a MongoDB? (S/N): ").strip().upper()
+
+    if option == "S":
+
+        loader = MongoLoader()
+
+        loader.connect()
+
+        loader.collection.delete_many({})
+        print("\nColección limpiada.")
+
+        loader.load_in_batches(df)
+
+        print("\n--- Validación de carga ---")
+        print("Filas en CSV:", len(df))
+        print("Documentos en MongoDB:", loader.collection.count_documents({}))
+
+    else:
+        print("\nProceso finalizado")
+        return
+
+    option = input("\n¿Desea crear los índices de MongoDB? (S/N): ").strip().upper()
+
+    if option == "S":
+
+        loader = MongoLoader()
+
+        loader.connect()
+
+        index = MongoIndex()
+
+        index.create_indexes(loader.collection)
+
+        print("\nÍndices creados en la colección:")
+        print(loader.collection.index_information())
 
 
 if __name__ == "__main__":
