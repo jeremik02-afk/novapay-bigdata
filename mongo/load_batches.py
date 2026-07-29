@@ -33,25 +33,3 @@ class MongoLoader:
             self.collection.insert_many(docs)
 
             print(f"Insertados {start + len(docs)} / {total} documentos")
-
-
-if __name__ == "__main__":
-
-    import pandas as pd
-
-    df = pd.read_csv("output/clean_transactions.csv")
-
-    loader = MongoLoader()
-
-    loader.connect()
-
-    loader.collection.delete_many({})
-    print("Colección limpiada.")
-
-    loader.load_in_batches(df, batch_size=25000)
-
-    print("\n================ RESUMEN FINAL ================")
-
-    print("\n--- Validación de carga ---")
-    print("Filas en CSV:", len(df))
-    print("Documentos en MongoDB:", loader.collection.count_documents({}))

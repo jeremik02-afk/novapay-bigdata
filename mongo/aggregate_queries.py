@@ -41,42 +41,6 @@ class MongoAggregate:
             "province": 1,
         }
 
-        cursor = (
-            collection.find(query, projection).sort("amount", -1).limit(10)
-        )
+        cursor = collection.find(query, projection).sort("amount", -1).limit(10)
 
         return list(cursor)
-
-
-if __name__ == "__main__":
-
-    from load_batches import MongoLoader
-
-    loader = MongoLoader()
-
-    loader.connect()
-
-    aggregate = MongoAggregate()
-
-    print("\n--- Transacciones por provincia ---")
-
-    province_results = aggregate.aggregate_by_province(loader.collection)
-
-    for doc in province_results:
-        print(doc)
-
-    print("\n--- Monto por tipo de transacción completada ---")
-
-    type_results = aggregate.aggregate_completed_by_type(loader.collection)
-
-    for doc in type_results:
-        print(doc)
-
-    print("\n--- Top 10 transacciones de alto valor ---")
-
-    high_value_results = aggregate.find_high_value_transactions(
-        loader.collection
-    )
-
-    for doc in high_value_results:
-        print(doc)
