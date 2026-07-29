@@ -7,70 +7,81 @@ from transformation import run_transformation_pipeline
 
 def main():
 
-    df = pd.read_csv("data/transacciones_novapay.csv")
-
-    # Dimensiones originales para comparar en el resumen final
-    original_rows = df.shape[0]
-    original_columns = df.shape[1]
-
-    # Pipeline cleaning
     print("=" * 70)
-    print("CLEANING PIPELINE")
+    print("BIENVENIDO A NOVAPAY PANAMÁ")
     print("=" * 70)
 
-    df = run_cleaning_pipeline(df)
+    option = input("\nDesea limpiar el dataset? (S/N): ").strip().upper()
 
-    print("\nDataset después de limpieza:")
-    print(df.shape)
-    print(df.head())
+    if option == "S":
 
-    # Pipeline transformation
-    df = run_transformation_pipeline(df)
+        df = pd.read_csv("data/transacciones_novapay.csv")
 
-    print("=" * 70)
-    print("TRANSFORMATION PIPELINE")
-    print("=" * 70)
+        # Pipeline cleaning
+        print("\n")
+        print("=" * 70)
+        print("CLEANING PIPELINE")
+        print("=" * 70)
 
-    print("\nDataset después de transformación:")
-    print(df.shape)
+        df = run_cleaning_pipeline(df)
 
-    print("\n--- Primeras 5 filas de TRIMESTRE ---")
-    print(df["quarter"].head())
+        print("\nDataset después de limpieza:")
+        print(df.shape)
+        print(df.head())
 
-    print("\n--- Primeras 5 filas de RANGO DE MONTO ---")
-    print(df["amount_range"].head())
+        # Pipeline transformation
+        df = run_transformation_pipeline(df)
 
-    print("\n--- Primeras 5 filas de PORCENTAJE DE COMISIÓN ---")
-    print(df["commission_percentage"].head())
+        print("\n")
+        print("=" * 70)
+        print("TRANSFORMATION PIPELINE")
+        print("=" * 70)
 
-    print("\n--- Primeras 5 filas de TRANSACCIÓN DE ALTO VALOR ---")
-    print(df["is_high_value_transaction"].head())
+        print("\nDataset después de transformación:")
+        print(df.shape)
 
-    print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")
-    print(
-        df[
-            [
-                "quarter",
-                "amount_range",
-                "commission_percentage",
-                "is_high_value_transaction",
-            ]
-        ].head()
-    )
+        print("\n--- Primeras 5 filas de TRIMESTRE ---")
+        print(df["quarter"].head())
 
-    # Exportación del archivo limpio
-    df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
+        print("\n--- Primeras 5 filas de RANGO DE MONTO ---")
+        print(df["amount_range"].head())
 
-    print("\nSe exportó el dataset limpio a la carpeta output.")
-    print("Se exportó el resumen de la tasa de rechazo a la carpeta output.")
+        print("\n--- Primeras 5 filas de PORCENTAJE DE COMISIÓN ---")
+        print(df["commission_percentage"].head())
 
-    # Pipeline analysis
-    print("=" * 70)
-    print("ANALYSIS PIPELINE")
-    print("=" * 70)
-    print("\nSe exportó el resumen de la tasa de rechazo a la carpeta output.")
+        print("\n--- Primeras 5 filas de TRANSACCIÓN DE ALTO VALOR ---")
+        print(df["is_high_value_transaction"].head())
 
-    df = run_analysis_pipeline(df)
+        print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")
+        print(
+            df[
+                [
+                    "quarter",
+                    "amount_range",
+                    "commission_percentage",
+                    "is_high_value_transaction",
+                ]
+            ].head()
+        )
+
+        # Exportación del archivo limpio
+        df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
+
+        print("\nSe exportó el dataset limpio a la carpeta output.")
+        print("Se exportó el resumen de la tasa de rechazo a la carpeta output.")
+
+        # Pipeline analysis
+        print("\n")
+        print("=" * 70)
+        print("ANALYSIS PIPELINE")
+        print("=" * 70)
+        print("\nSe exportó el resumen de la tasa de rechazo a la carpeta output.")
+
+        df = run_analysis_pipeline(df)
+
+    else:
+        print("\nProceso cancelado")
+        return
 
 
 if __name__ == "__main__":
