@@ -14,3 +14,7 @@ output/
 #entorno virtual
 .venv/
 venv/
+
+#flask
+instance/
+.webassets-cache/
