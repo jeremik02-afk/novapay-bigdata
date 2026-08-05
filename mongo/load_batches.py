@@ -1,4 +1,5 @@
 import os
+import time
 
 from dotenv import load_dotenv
 from pymongo import MongoClient
@@ -24,12 +25,20 @@ class MongoLoader:
 
         total = len(df)
 
+        batch_times = []
+
         for start in range(0, total, batch_size):
 
             batch = df.iloc[start : start + batch_size]
 
             docs = batch.to_dict(orient="records")
 
+            batch_start = time.time()
+
             self.collection.insert_many(docs)
 
+            batch_times.append(time.time() - batch_start)
+
             print(f"Insertados {start + len(docs)} / {total} documentos")
+
+        return batch_times
