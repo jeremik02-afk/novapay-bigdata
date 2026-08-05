@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>NovaPay Panamá</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+
+
+    <h1>NovaPay Panamá</h1>
+
+    <h2>Data Engineering Pipeline</h2>
+
+
+    <div class="status">
+
+        <h3>Próxima acción:</h3>
+
+        <p>➡ Ejecutar Cleaning Pipeline</p>
+
+    </div>
+
+
+
+    <div class="pipeline">
+
+
+        <div class="stage active">
+
+            <h3>1. Cleaning Pipeline</h3>
+
+            <p>Estado: 🟢 Disponible</p>
+
+            <button>
+                Ejecutar Cleaning
+            </button>
+
+        </div>
+
+
+
+        <div class="stage locked">
+
+            <h3>2. Transformation Pipeline</h3>
+
+            <p>Estado: 🔒 Bloqueado</p>
+
+            <button disabled>
+                Ejecutar Transformation
+            </button>
+
+        </div>
+
+
+
+        <div class="stage locked">
+
+            <h3>3. Analysis Pipeline</h3>
+
+            <p>Estado: 🔒 Bloqueado</p>
+
+            <button disabled>
+                Ejecutar Analysis
+            </button>
+
+        </div>
+
+
+
+        <div class="stage locked">
+
+            <h3>4. MongoDB</h3>
+
+            <p>Estado: 🔒 Bloqueado</p>
+
+            <button disabled>
+                Cargar a MongoDB
+            </button>
+
+        </div>
+
+
+
+        <div class="stage locked">
+
+            <h3>5. Consultas MongoDB</h3>
+
+            <p>Estado: 🔒 Bloqueado</p>
+
+            <button disabled>
+                Ejecutar Consultas
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <div class="console">
+
+
+        <h3>Logs del Pipeline</h3>
+
+
+        <p>
+            Esperando ejecución...
+        </p>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>

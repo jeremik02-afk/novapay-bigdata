@@ -1,0 +1,217 @@
+body {
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  background-color: #f4f6f8;
+
+  margin: 0;
+
+  padding: 0;
+
+}
+
+
+
+.container {
+
+  width: 80%;
+
+  margin: 40px auto;
+
+  text-align: center;
+
+}
+
+
+
+.logo {
+
+  width: 150px;
+
+  margin-bottom: 20px;
+
+}
+
+
+
+h1 {
+
+  color: #12355b;
+
+  font-size: 36px;
+
+  margin-bottom: 5px;
+
+}
+
+
+
+h2 {
+
+  color: #555;
+
+  font-weight: normal;
+
+}
+
+
+
+.menu {
+
+  margin-top: 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+}
+
+
+
+button {
+
+  width: 300px;
+
+  padding: 15px;
+
+  margin: 10px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background-color: #12355b;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+}
+
+
+
+button:hover {
+
+  background-color: #1d6fa5;
+
+}
+
+
+
+.console {
+
+  margin-top: 40px;
+
+  width: 80%;
+
+  height: 250px;
+
+  margin-left: auto;
+
+  margin-right: auto;
+
+  background-color: #111827;
+
+  color: #ffffff;
+
+  border-radius: 10px;
+
+  padding: 20px;
+
+  text-align: left;
+
+  overflow-y: auto;
+
+}
+
+
+
+.console h3 {
+
+  margin-top: 0;
+
+  color: #66d9ef;
+
+}
+
+
+
+.console p {
+
+  font-family: "Courier New", monospace;
+
+}
+
+
+
+.status {
+
+  background-color: white;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  width: 60%;
+
+  margin: 30px auto;
+
+}
+
+
+
+.pipeline {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+}
+
+
+
+.stage {
+
+  background-color: white;
+
+  width: 60%;
+
+  margin: 10px;
+
+  padding: 20px;
+
+  border-radius: 10px;
+
+  text-align: left;
+
+}
+
+
+
+.stage h3 {
+
+  margin-top: 0;
+
+}
+
+
+
+.locked {
+
+  opacity: 0.6;
+
+}
+
+
+
+.active {
+
+  border-left: 6px solid green;
+
+}
