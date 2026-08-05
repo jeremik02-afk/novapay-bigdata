@@ -1,3 +1,6 @@
+from contextlib import redirect_stdout
+from io import StringIO
+
 import pandas as pd
 from flask import Flask, render_template
 
@@ -17,17 +20,27 @@ def home():
 @app.route("/run_pipeline")
 def run_pipeline():
 
-    df = pd.read_csv("data/transacciones_novapay.csv")
+    logs = StringIO()
 
-    df = run_cleaning_pipeline(df)
+    with redirect_stdout(logs):
 
-    df = run_transformation_pipeline(df)
+        df = pd.read_csv("data/transacciones_novapay.csv")
 
-    df = run_analysis_pipeline(df)
+        print("CLEANING PIPELINE")
 
-    print("\nPipeline de prueba terminado")
+        df = run_cleaning_pipeline(df)
 
-    return render_template("index.html")
+        print("TRANSFORMATION PIPELINE")
+
+        df = run_transformation_pipeline(df)
+
+        print("ANALYSIS PIPELINE")
+
+        df = run_analysis_pipeline(df)
+
+        print("\nPipeline de prueba terminado")
+
+    return render_template("index.html", logs=logs.getvalue())
 
 
 if __name__ == "__main__":

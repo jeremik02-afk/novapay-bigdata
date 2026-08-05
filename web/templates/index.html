@@ -48,84 +48,53 @@
         <form action="/run_pipeline">
 
           <button type="submit">
-            Ejecutar Pipeline Completo
+            Ejecutar Limpieza
           </button>
 
         </form>
 
       </div>
 
+          <div class="console">
 
 
-        <div class="stage locked">
-
-            <h3>2. Transformation Pipeline</h3>
-
-            <p>Estado: 🔒 Bloqueado</p>
-
-            <button disabled>
-                Ejecutar Transformation
-            </button>
-
-        </div>
+        <h3>Logs del Pipeline</h3>
 
 
-
-        <div class="stage locked">
-
-            <h3>3. Analysis Pipeline</h3>
-
-            <p>Estado: 🔒 Bloqueado</p>
-
-            <button disabled>
-                Ejecutar Analysis
-            </button>
-
-        </div>
-
-
-
-        <div class="stage locked">
-
-            <h3>4. MongoDB</h3>
-
-            <p>Estado: 🔒 Bloqueado</p>
-
-            <button disabled>
-                Cargar a MongoDB
-            </button>
-
-        </div>
-
-
-
-        <div class="stage locked">
-
-            <h3>5. Consultas MongoDB</h3>
-
-            <p>Estado: 🔒 Bloqueado</p>
-
-            <button disabled>
-                Ejecutar Consultas
-            </button>
-
-        </div>
+        <pre>
+            {{ logs if logs else "Esperando ejecución..." }}
+        </pre>
 
 
     </div>
 
 
 
+        <div class="stage locked">
 
-    <div class="console">
+            <h3>2. Cargar dataset a MongoDB</h3>
+
+            <p>Estado: 🔒 Bloqueado</p>
+
+            <button disabled>
+                Ejecutar Carga
+            </button>
+
+        </div>
 
 
-        <h3>Logs del Pipeline</h3>
 
+        <div class="stage locked">
 
-        <p>
-            Esperando ejecución...
-        </p>
+            <h3>3. Ejecutar Análisis de Mongo</h3>
+
+            <p>Estado: 🔒 Bloqueado</p>
+
+            <button disabled>
+                Ejecutar Análisis
+            </button>
+
+        </div>
 
 
     </div>
