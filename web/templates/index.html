@@ -39,36 +39,35 @@
     <div class="pipeline">
 
 
-      <div class="stage active">
+        <div class="stage active">
 
-        <h3>1. Cleaning Pipeline</h3>
+            <h3>1. Cleaning Pipeline</h3>
 
-        <p>Estado: 🟢 Disponible</p>
+            <p>Estado: 🟢 Disponible</p>
 
-        <form action="/run_pipeline">
+            <form action="/run_pipeline">
 
-          <button type="submit">
-            Ejecutar Limpieza
-          </button>
+                <button type="submit">
+                    Ejecutar Limpieza
+                </button>
 
-        </form>
-
-      </div>
-
-          <div class="console">
+            </form>
 
 
-        <h3>Logs del Pipeline</h3>
+            <div class="console">
 
 
-        <pre>
-            {{ logs if logs else "Esperando ejecución..." }}
-        </pre>
+                <h3>Logs del Pipeline</h3>
 
 
-    </div>
+                <pre>
+                {{ logs if logs else "Esperando ejecución..." }}
+                </pre>
 
 
+            </div>
+
+        </div>
 
         <div class="stage locked">
 
@@ -80,8 +79,20 @@
                 Ejecutar Carga
             </button>
 
-        </div>
 
+            <div class="console">
+
+
+                <h3>Logs MongoDB</h3>
+
+
+                <pre>
+                {{ mongo_logs if mongo_logs else "Esperando ejecución..." }}
+                </pre>
+
+            </div>
+
+        </div>
 
 
         <div class="stage locked">
@@ -93,6 +104,16 @@
             <button disabled>
                 Ejecutar Análisis
             </button>
+
+            <div class="console">
+
+                <h3>Logs Consultas</h3>
+
+                <pre>
+                {{ query_logs if query_logs else "Esperando ejecución..." }}
+                </pre>
+            
+            </div>
 
         </div>
 
