@@ -14,140 +14,145 @@ def main():
     print("BIENVENIDO A NOVAPAY PANAMÁ")
     print("=" * 70)
 
-    df = pd.read_csv("data/transacciones_novapay.csv")
+    option = input("\n¿Desea limpiar el dataset? (S/N): ").strip().upper()
 
-    # Pipeline cleaning
+    if option == "S":
 
-    print("\n")
-    print("=" * 70)
-    print("CLEANING PIPELINE")
-    print("=" * 70)
+        df = pd.read_csv("data/transacciones_novapay.csv")
 
-    df = run_cleaning_pipeline(df)
+        # Pipeline cleaning
+        print("\n")
+        print("=" * 70)
+        print("CLEANING PIPELINE")
+        print("=" * 70)
 
-    print("\nDataset después de limpieza:")
-    print(df.shape)
-    print(df.head())
+        df = run_cleaning_pipeline(df)
 
-    # Pipeline transformation
+        print("\nDataset después de limpieza:")
+        print(df.shape)
+        print(df.head())
 
-    df = run_transformation_pipeline(df)
+        # Pipeline transformation
+        df = run_transformation_pipeline(df)
 
-    print("\n")
-    print("=" * 70)
-    print("TRANSFORMATION PIPELINE")
-    print("=" * 70)
+        print("\n")
+        print("=" * 70)
+        print("TRANSFORMATION PIPELINE")
+        print("=" * 70)
 
-    print("\nDataset después de transformación:")
-    print(df.shape)
+        print("\nDataset después de transformación:")
+        print(df.shape)
 
-    print("\n--- Primeras 5 filas de TRIMESTRE ---")
-    print(df["quarter"].head())
+        print("\n--- Primeras 5 filas de TRIMESTRE ---")
+        print(df["quarter"].head())
 
-    print("\n--- Primeras 5 filas de RANGO DE MONTO ---")
-    print(df["amount_range"].head())
+        print("\n--- Primeras 5 filas de RANGO DE MONTO ---")
+        print(df["amount_range"].head())
 
-    print("\n--- Primeras 5 filas de PORCENTAJE DE COMISIÓN ---")
-    print(df["commission_percentage"].head())
+        print("\n--- Primeras 5 filas de PORCENTAJE DE COMISIÓN ---")
+        print(df["commission_percentage"].head())
 
-    print("\n--- Primeras 5 filas de TRANSACCIÓN DE ALTO VALOR ---")
-    print(df["is_high_value_transaction"].head())
+        print("\n--- Primeras 5 filas de TRANSACCIÓN DE ALTO VALOR ---")
+        print(df["is_high_value_transaction"].head())
 
-    print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")
-    print(
-        df[
-            [
-                "quarter",
-                "amount_range",
-                "commission_percentage",
-                "is_high_value_transaction",
-            ]
-        ].head()
-    )
+        print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")
+        print(
+            df[
+                [
+                    "quarter",
+                    "amount_range",
+                    "commission_percentage",
+                    "is_high_value_transaction",
+                ]
+            ].head()
+        )
 
-    # Exportación del archivo limpio
+        # Exportación del archivo limpio
+        df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
 
-    df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
+        print("\nSe exportó el dataset limpio a la carpeta output.")
 
-    print("\nSe exportó el dataset limpio a la carpeta output.")
+        # Pipeline analysis
+        print("\n")
+        print("=" * 70)
+        print("ANALYSIS PIPELINE")
+        print("=" * 70)
+        print("\nSe exportó el resumen de la tasa de rechazo a la carpeta output.")
 
-    # Pipeline analysis
+        df = run_analysis_pipeline(df)
 
-    print("\n")
-    print("=" * 70)
-    print("ANALYSIS PIPELINE")
-    print("=" * 70)
+    else:
+        print("\nProceso cancelado")
+        return
 
-    print("\nSe exportó el resumen de la tasa de rechazo a la carpeta output.")
+    option = input("\n¿Desea subir el dataset a MongoDB? (S/N): ").strip().upper()
 
-    df = run_analysis_pipeline(df)
+    if option == "S":
 
-    # Subir csv a MongoDB
+        # Subir csv a MongoDB
+        print("\n")
+        print("=" * 70)
+        print("MONGODB - CARGA")
+        print("=" * 70)
 
-    print("\n")
-    print("=" * 70)
-    print("MONGODB - CARGA")
-    print("=" * 70)
+        loader = MongoLoader()
 
-    loader = MongoLoader()
+        loader.connect()
 
-    loader.connect()
+        loader.collection.delete_many({})
+        print("\nColección limpiada.")
 
-    loader.collection.delete_many({})
+        loader.load_in_batches(df)
 
-    print("\nColección limpiada.")
+        print("\n--- Validación de carga ---")
+        print("Filas en CSV:", len(df))
+        print("Documentos en MongoDB:", loader.collection.count_documents({}))
 
-    loader.load_in_batches(df)
+        # Crear índices de MongoDB
+        print("\n")
+        print("=" * 70)
+        print("MONGODB - ÍNDICES")
+        print("=" * 70)
 
-    print("\n--- Validación de carga ---")
-    print("Filas en CSV:", len(df))
-    print("Documentos en MongoDB:", loader.collection.count_documents({}))
+        index = MongoIndex()
 
-    # Crear índices de MongoDB
+        index.create_indexes(loader.collection)
 
-    print("\n")
-    print("=" * 70)
-    print("MONGODB - ÍNDICES")
-    print("=" * 70)
+        print("\nÍndices creados en la colección:")
+        print(loader.collection.index_information())
 
-    index = MongoIndex()
+        # Hacer consultas de MongoDB
+        print("\n")
+        print("=" * 70)
+        print("MONGODB - CONSULTAS")
+        print("=" * 70)
 
-    index.create_indexes(loader.collection)
+        aggregate = MongoAggregate()
 
-    print("\nÍndices creados en la colección:")
-    print(loader.collection.index_information())
+        print("\n--- Transacciones por provincia ---")
 
-    # Hacer consultas de MongoDB
+        province_results = aggregate.aggregate_by_province(loader.collection)
 
-    print("\n")
-    print("=" * 70)
-    print("MONGODB - CONSULTAS")
-    print("=" * 70)
+        for doc in province_results:
+            print(doc)
 
-    aggregate = MongoAggregate()
+        print("\n--- Monto por tipo de transacción completada ---")
 
-    print("\n--- Transacciones por provincia ---")
+        type_results = aggregate.aggregate_completed_by_type(loader.collection)
 
-    province_results = aggregate.aggregate_by_province(loader.collection)
+        for doc in type_results:
+            print(doc)
 
-    for doc in province_results:
-        print(doc)
+        print("\n--- Top 10 transacciones de alto valor ---")
 
-    print("\n--- Monto por tipo de transacción completada ---")
+        high_value_results = aggregate.find_high_value_transactions(loader.collection)
 
-    type_results = aggregate.aggregate_completed_by_type(loader.collection)
+        for doc in high_value_results:
+            print(doc)
 
-    for doc in type_results:
-        print(doc)
-
-    print("\n--- Top 10 transacciones de alto valor ---")
-
-    high_value_results = aggregate.find_high_value_transactions(loader.collection)
-
-    for doc in high_value_results:
-        print(doc)
-
-    print("\nProceso finalizado.")
+    else:
+        print("\nProceso finalizado")
+        return
 
 
 if __name__ == "__main__":
