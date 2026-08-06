@@ -13,6 +13,8 @@ from src.transformation import run_transformation_pipeline
 
 app = Flask(__name__)
 
+etl_logs = ""
+
 
 @app.route("/")
 def home():
@@ -22,6 +24,8 @@ def home():
 
 @app.route("/run_pipeline")
 def run_pipeline():
+
+    global etl_logs
 
     logs = StringIO()
 
@@ -43,7 +47,15 @@ def run_pipeline():
 
         print("\nPipeline de prueba terminado")
 
-    return render_template("index.html", logs=logs.getvalue(), etl_done=True)
+    etl_logs = logs.getvalue()
+
+    return render_template(
+        "index.html",
+        logs=etl_logs,
+        etl_done=True,
+        mongo_logs=None,
+        query_logs=None,
+    )
 
 
 @app.route("/run_mongo")
@@ -79,7 +91,13 @@ def run_mongo():
         print("\nÍndices creados en la colección:")
         print(loader.collection.index_information())
 
-    return render_template("index.html", mongo_logs=mongo_logs.getvalue())
+    return render_template(
+        "index.html",
+        mongo_logs=mongo_logs.getvalue(),
+        logs=etl_logs,
+        query_logs=None,
+        etl_done=True,
+    )
 
 
 if __name__ == "__main__":

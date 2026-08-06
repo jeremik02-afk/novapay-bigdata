@@ -67,16 +67,26 @@
 
         </div>
 
-        <div class="stage locked">
+        <div class="stage {% if not etl_done %}locked{% else %}active{% endif %}">
 
             <h3>2. Cargar dataset a MongoDB</h3>
 
-            <p>Estado: 🔒 Bloqueado</p>
+            <p>
+            {% if etl_done %}
+            Estado: 🟢 Disponible
+            {% else %}
+            Estado: 🔒 Bloqueado
+            {% endif %}
+            </p>
 
-            <button disabled>
-                Ejecutar Carga
-            </button>
+            <form action="/run_mongo">
 
+                <button type="submit" {% if not etl_done %}disabled{% endif %}>
+
+                    Ejecutar Carga
+                </button>
+
+            </form>
 
             <div class="console">
 
