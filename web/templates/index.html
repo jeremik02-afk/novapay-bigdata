@@ -60,9 +60,7 @@
                 <h3>Logs del Pipeline</h3>
 
 
-                <pre>
-                {{ logs if logs else "Esperando ejecución..." }}
-                </pre>
+                <pre>{{ logs if logs else "Esperando ejecución..." }}</pre>
 
 
             </div>
@@ -86,9 +84,7 @@
                 <h3>Logs MongoDB</h3>
 
 
-                <pre>
-                {{ mongo_logs if mongo_logs else "Esperando ejecución..." }}
-                </pre>
+                <pre>{{ mongo_logs if mongo_logs else "Esperando ejecución..." }}</pre>
 
             </div>
 
@@ -109,9 +105,7 @@
 
                 <h3>Logs Consultas</h3>
 
-                <pre>
-                {{ query_logs if query_logs else "Esperando ejecución..." }}
-                </pre>
+                <pre>{{ query_logs if query_logs else "Esperando ejecución..." }}</pre>
             
             </div>
 

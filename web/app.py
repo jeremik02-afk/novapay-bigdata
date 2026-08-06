@@ -4,6 +4,9 @@ from io import StringIO
 import pandas as pd
 from flask import Flask, render_template
 
+from mongo.aggregate_queries import MongoAggregate
+from mongo.indexes import MongoIndex
+from mongo.load_batches import MongoLoader
 from src.analysis import run_analysis_pipeline
 from src.cleaning import run_cleaning_pipeline
 from src.transformation import run_transformation_pipeline
@@ -14,7 +17,7 @@ app = Flask(__name__)
 @app.route("/")
 def home():
 
-    return render_template("index.html")
+    return render_template("index.html", etl_done=False)
 
 
 @app.route("/run_pipeline")
@@ -40,7 +43,43 @@ def run_pipeline():
 
         print("\nPipeline de prueba terminado")
 
-    return render_template("index.html", logs=logs.getvalue())
+    return render_template("index.html", logs=logs.getvalue(), etl_done=True)
+
+
+@app.route("/run_mongo")
+def run_mongo():
+
+    mongo_logs = StringIO()
+
+    with redirect_stdout(mongo_logs):
+
+        df = pd.read_csv("output/clean_transactions.csv")
+
+        print("MONGODB - CARGA")
+
+        loader = MongoLoader()
+
+        loader.connect()
+
+        loader.collection.delete_many({})
+        print("\nColección limpiada.")
+
+        loader.load_in_batches(df)
+
+        print("\n--- Validación de carga ---")
+        print("Filas en CSV:", len(df))
+        print("Documentos en MongoDB:", loader.collection.count_documents({}))
+
+        print("\nMONGODB - ÍNDICES")
+
+        index = MongoIndex()
+
+        index.create_indexes(loader.collection)
+
+        print("\nÍndices creados en la colección:")
+        print(loader.collection.index_information())
+
+    return render_template("index.html", mongo_logs=mongo_logs.getvalue())
 
 
 if __name__ == "__main__":
