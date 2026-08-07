@@ -101,15 +101,26 @@
         </div>
 
 
-        <div class="stage locked">
+        <div class="stage {% if not mongo_done %}locked{% else %}active{% endif %}">
 
             <h3>3. Ejecutar Análisis de Mongo</h3>
 
-            <p>Estado: 🔒 Bloqueado</p>
+            <p>
+            {% if mongo_done %}
+            Estado: 🟢 Disponible
+            {% else %}
+            Estado: 🔒 Bloqueado
+            {% endif %}
+            </p>
 
-            <button disabled>
-                Ejecutar Análisis
-            </button>
+            <form action="/run_mongo_aggregate">
+
+                <button type="submit" {% if not mongo_done %}disabled{% endif %}>
+
+                    Ejecutar Consultas
+                </button>
+
+            </form>
 
             <div class="console">
 

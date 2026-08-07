@@ -21,7 +21,7 @@ mongo_logs_cache = ""
 @app.route("/")
 def home():
 
-    return render_template("index.html", etl_done=False)
+    return render_template("index.html", etl_done=False, mongo_done=False)
 
 
 @app.route("/run_pipeline")
@@ -55,6 +55,7 @@ def run_pipeline():
         "index.html",
         logs=etl_logs,
         etl_done=True,
+        mongo_done=False,
         mongo_logs=None,
         query_logs=None,
     )
@@ -103,6 +104,7 @@ def run_mongo():
         logs=etl_logs,
         query_logs=None,
         etl_done=True,
+        mongo_done=True,
     )
 
 
@@ -147,6 +149,7 @@ def run_mongo_aggregate():
         mongo_logs=mongo_logs_cache,
         logs=etl_logs,
         etl_done=True,
+        mongo_done=True,
     )
 
 
