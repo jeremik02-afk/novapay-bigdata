@@ -15,6 +15,8 @@ app = Flask(__name__)
 
 etl_logs = ""
 
+mongo_logs_cache = ""
+
 
 @app.route("/")
 def home():
@@ -61,6 +63,8 @@ def run_pipeline():
 @app.route("/run_mongo")
 def run_mongo():
 
+    global mongo_logs_cache
+
     mongo_logs = StringIO()
 
     with redirect_stdout(mongo_logs):
@@ -91,11 +95,57 @@ def run_mongo():
         print("\nÍndices creados en la colección:")
         print(loader.collection.index_information())
 
+    mongo_logs_cache = mongo_logs.getvalue()
+
     return render_template(
         "index.html",
-        mongo_logs=mongo_logs.getvalue(),
+        mongo_logs=mongo_logs_cache,
         logs=etl_logs,
         query_logs=None,
+        etl_done=True,
+    )
+
+
+@app.route("/run_mongo_aggregate")
+def run_mongo_aggregate():
+
+    query_logs = StringIO()
+
+    with redirect_stdout(query_logs):
+
+        print("MONGODB - CONSULTAS")
+
+        loader = MongoLoader()
+        loader.connect()
+
+        aggregate = MongoAggregate()
+
+        print("\n--- Transacciones por provincia ---")
+
+        province_results = aggregate.aggregate_by_province(loader.collection)
+
+        for doc in province_results:
+            print(doc)
+
+        print("\n--- Monto por tipo de transacción completada ---")
+
+        type_results = aggregate.aggregate_completed_by_type(loader.collection)
+
+        for doc in type_results:
+            print(doc)
+
+        print("\n--- Top 10 transacciones de alto valor ---")
+
+        high_value_results = aggregate.find_high_value_transactions(loader.collection)
+
+        for doc in high_value_results:
+            print(doc)
+
+    return render_template(
+        "index.html",
+        query_logs=query_logs.getvalue(),
+        mongo_logs=mongo_logs_cache,
+        logs=etl_logs,
         etl_done=True,
     )
 
