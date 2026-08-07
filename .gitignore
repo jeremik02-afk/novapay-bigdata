@@ -6,7 +6,10 @@ __pycache__/
 .ipynb_checkpoints/
 
 #carpetas
-output/
+data/*
+!data/.gitkeep
+output/*
+!output/.gitkeep
 
 #variables de entorno
 .env
