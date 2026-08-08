@@ -1,0 +1,216 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f8fc;
+  color: #1e293b;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.logo {
+  display: block;
+  width: 400px;
+  height: auto;
+  margin: 0 auto 20px;
+}
+
+h1 {
+  text-align: center;
+  margin: 0;
+  color: #075985;
+  font-size: 32px;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 8px;
+  color: #475569;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+/* =========================
+   STATUS
+   ========================= */
+
+.status {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 18px 25px;
+  background: white;
+  border-left: 5px solid #0284c7;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.status h3 {
+  margin: 0 0 5px;
+  color: #075985;
+}
+
+.status p {
+  margin: 0;
+  color: #475569;
+}
+
+/* =========================
+   PIPELINE
+   ========================= */
+
+.pipeline {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* =========================
+   STAGES / CARDS
+   ========================= */
+
+.stage {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #dbeafe;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+.stage h3 {
+  margin-top: 0;
+  color: #075985;
+  text-align: center;
+}
+
+.stage p {
+  text-align: center;
+  color: #475569;
+}
+
+/* =========================
+   LOCKED STAGES
+   ========================= */
+
+.stage.locked {
+  opacity: 0.55;
+  background: #e9eef5;
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+form {
+  text-align: center;
+  margin: 15px 0;
+}
+
+button {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 11px 25px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* =========================
+   CONSOLES / LOGS
+   ========================= */
+
+.console {
+  margin-top: 20px;
+  background: #0f172a;
+  border-radius: 7px;
+  padding: 15px;
+  overflow-x: auto;
+}
+
+.console h3 {
+  color: #7dd3fc;
+  text-align: left;
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.console pre {
+  margin: 0;
+  color: #e2e8f0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+/* =========================
+   DOWNLOAD SECTION
+   ========================= */
+
+.stage>h3+form {
+  margin-top: 10px;
+}
+
+.success-message {
+  color: #15803d !important;
+  font-weight: bold;
+  background: #dcfce7;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 15px auto;
+  max-width: 400px;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 700px) {
+
+  body {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .stage {
+    padding: 18px;
+  }
+
+  button {
+    width: 100%;
+    max-width: 300px;
+  }
+}

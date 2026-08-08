@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>NovaPay Panamá</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+
+
+    <h1>NovaPay Panamá</h1>
+
+    <h2>Data Engineering Pipeline</h2>
+
+
+    <div class="status">
+
+        <h3>Próxima acción:</h3>
+
+        {% if not etl_done %}
+
+            <p>➡ Ejecutar Cleaning Pipeline</p>
+
+        {% elif not mongo_done %}
+
+            <p>➡ Cargar dataset a MongoDB</p>
+
+        {% else %}
+
+            <p>➡ Ejecutar Análisis de Mongo</p>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <div class="pipeline">
+
+        <div class="stage active"> 
+            
+            <h3>Opcional - Generar Dataset</h3> 
+            
+            <p>Estado: 🟢 Disponible</p> 
+            
+            <form action="/generate_dataset">
+
+                <button type="submit"> 
+                    
+                    Generar Dataset 
+                
+                </button>
+            
+            </form>
+
+            {% if dataset_message %} 
+            
+                <p class="success-message">{{ dataset_message }}</p> 
+            
+            {% endif %}
+
+        </div>
+
+
+        <div class="stage active">
+
+            <h3>1. Cleaning Pipeline</h3>
+
+            <p>Estado: 🟢 Disponible</p>
+
+            <form action="/run_pipeline">
+
+                <button type="submit">
+                    Ejecutar Limpieza
+                </button>
+
+            </form>
+
+
+            <div class="console">
+
+
+                <h3>Logs del Pipeline</h3>
+
+
+                <pre>{{ logs if logs else "Esperando ejecución..." }}</pre>
+
+
+            </div>
+
+            {% if etl_done %}
+
+                <h3> Descargar resultados </h3>
+
+                <form action="/download_clean_transactions">
+
+                    <button type="submit">
+                        Descargar dataset limpio
+                    </button>
+
+                </form>
+
+                <form action="/download_channel_summary">
+
+                    <button type="submit">
+                        Descargar resumen por canal
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        <div class="stage {% if not etl_done %}locked{% else %}active{% endif %}">
+
+            <h3>2. Cargar dataset a MongoDB</h3>
+
+            <p>
+            {% if etl_done %}
+            Estado: 🟢 Disponible
+            {% else %}
+            Estado: 🔒 Bloqueado
+            {% endif %}
+            </p>
+
+            <form action="/run_mongo">
+
+                <button type="submit" {% if not etl_done %}disabled{% endif %}>
+
+                    Ejecutar Carga
+                </button>
+
+            </form>
+
+            <div class="console">
+
+
+                <h3>Logs MongoDB</h3>
+
+
+                <pre>{{ mongo_logs if mongo_logs else "Esperando ejecución..." }}</pre>
+
+            </div>
+
+        </div>
+
+
+        <div class="stage {% if not mongo_done %}locked{% else %}active{% endif %}">
+
+            <h3>3. Ejecutar Análisis de Mongo</h3>
+
+            <p>
+            {% if mongo_done %}
+            Estado: 🟢 Disponible
+            {% else %}
+            Estado: 🔒 Bloqueado
+            {% endif %}
+            </p>
+
+            <form action="/run_mongo_aggregate">
+
+                <button type="submit" {% if not mongo_done %}disabled{% endif %}>
+
+                    Ejecutar Consultas
+                </button>
+
+            </form>
+
+            <div class="console">
+
+                <h3>Logs Consultas</h3>
+
+                <pre>{{ query_logs if query_logs else "Esperando ejecución..." }}</pre>
+            
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
