@@ -52,19 +52,72 @@ def run_pipeline():
 
         df = pd.read_csv("data/transacciones_novapay.csv")
 
+        print("\n")
+        print("=" * 70)
         print("CLEANING PIPELINE")
+        print("=" * 70)
 
         df = run_cleaning_pipeline(df)
 
+        print("\nDataset después de limpieza:")
+        print(df.shape)
+        print(df.head())
+
+        print("\n")
+        print("=" * 70)
         print("TRANSFORMATION PIPELINE")
+        print("=" * 70)
 
         df = run_transformation_pipeline(df)
 
+        print("\nDataset después de transformación:")
+        print(df.shape)
+
+        print("\n--- Primeras 5 filas de TRIMESTRE ---")
+        print(df["quarter"].head())
+
+        print("\n--- Primeras 5 filas de RANGO DE MONTO ---")
+        print(df["amount_range"].head())
+
+        print("\n--- Primeras 5 filas de PORCENTAJE DE COMISIÓN ---")
+        print(df["commission_percentage"].head())
+
+        print("\n--- Primeras 5 filas de TRANSACCIÓN DE ALTO VALOR ---")
+        print(df["is_high_value_transaction"].head())
+
+        print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")
+        print(
+            df[
+                [
+                    "quarter",
+                    "amount_range",
+                    "commission_percentage",
+                    "is_high_value_transaction",
+                ]
+            ].head()
+        )
+
+        df.to_csv(
+            "output/clean_transactions.csv",
+            index=False,
+            encoding="utf-8",
+        )
+
+        print("\nSe exportó el dataset limpio a la carpeta output.")
+
+        print("\n")
+        print("=" * 70)
         print("ANALYSIS PIPELINE")
+        print("=" * 70)
+
+        print("\nSe exportó el resumen de la tasa de rechazo " "a la carpeta output.")
 
         df = run_analysis_pipeline(df)
 
-        print("\nPipeline de prueba terminado")
+        print("\nPipeline de limpieza terminado")
+        print("\n--- Dataset final ---")
+        print("Filas finales:", df.shape[0])
+        print("Columnas finales:", df.shape[1])
 
     etl_logs = logs.getvalue()
 
@@ -82,7 +135,7 @@ def run_pipeline():
 def download_clean_transactions():
 
     return send_file(
-        "output/clean_transactions.csv",
+        "../output/clean_transactions.csv",
         as_attachment=True,
         download_name="clean_transactions.csv",
         mimetype="text/csv",
@@ -93,7 +146,7 @@ def download_clean_transactions():
 def download_channel_summary():
 
     return send_file(
-        "output/channel_summary.csv",
+        "../output/channel_summary.csv",
         as_attachment=True,
         download_name="channel_summary.csv",
         mimetype="text/csv",
