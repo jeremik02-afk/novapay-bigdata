@@ -54,9 +54,20 @@ def pivot_type_channel(df):
 
 
 def run_analysis_pipeline(df):
+
+    print("\n")
+    print("=" * 70)
+    print("ANALYSIS PIPELINE")
+    print("=" * 70)
+
     rejection_rate_by_channel(df)
+
     export_summary(df, "output/channel_summary.csv")
+
+    print("\nSe exportó el resumen de la tasa de rechazo a la carpeta output.")
+
     province_summary(df)
+
     pivot_type_channel(df)
 
     return df
