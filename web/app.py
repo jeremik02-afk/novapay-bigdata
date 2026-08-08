@@ -32,6 +32,7 @@ def generate_dataset_route():
 
     return render_template(
         "index.html",
+        dataset_message="✅ Dataset generado correctamente.",
         logs=None,
         etl_done=False,
         mongo_done=False,

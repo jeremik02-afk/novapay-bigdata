@@ -38,6 +38,30 @@
 
     <div class="pipeline">
 
+        <div class="stage active"> 
+            
+            <h3>Opcional - Generar Dataset</h3> 
+            
+            <p>Estado: 🟢 Disponible</p> 
+            
+            <form action="/generate_dataset">
+
+                <button type="submit"> 
+                    
+                    Generar Dataset 
+                
+                </button>
+            
+            </form>
+
+            {% if dataset_message %} 
+            
+                <p class="success-message">{{ dataset_message }}</p> 
+            
+            {% endif %}
+
+        </div>
+
 
         <div class="stage active">
 
