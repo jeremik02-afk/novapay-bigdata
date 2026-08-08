@@ -92,4 +92,31 @@ def run_transformation_pipeline(df):
     df = create_commission_pct(df)
     df = create_high_value_flag(df)
 
+    print("\nDataset después de transformación:")
+    print(df.shape)
+
+    print("\n--- Primeras 5 filas de TRIMESTRE ---")
+    print(df["quarter"].head())
+
+    print("\n--- Primeras 5 filas de RANGO DE MONTO ---")
+    print(df["amount_range"].head())
+
+    print("\n--- Primeras 5 filas de PORCENTAJE DE COMISIÓN ---")
+    print(df["commission_percentage"].head())
+
+    print("\n--- Primeras 5 filas de TRANSACCIÓN DE ALTO VALOR ---")
+    print(df["is_high_value_transaction"].head())
+
+    print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")
+    print(
+        df[
+            [
+                "quarter",
+                "amount_range",
+                "commission_percentage",
+                "is_high_value_transaction",
+            ]
+        ].head()
+    )
+
     return df
