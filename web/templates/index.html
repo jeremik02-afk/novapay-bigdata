@@ -101,6 +101,28 @@
 
             </div>
 
+            {% if etl_done %}
+
+                <h3> Descargar resultados </h3>
+
+                <form action="/download_clean_transactions">
+
+                    <button type="submit">
+                        Descargar dataset limpio
+                    </button>
+
+                </form>
+
+                <form action="/download_channel_summary">
+
+                    <button type="submit">
+                        Descargar resumen por canal
+                    </button>
+
+                </form>
+
+            {% endif %}
+
         </div>
 
         <div class="stage {% if not etl_done %}locked{% else %}active{% endif %}">
