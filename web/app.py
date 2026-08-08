@@ -9,6 +9,7 @@ from mongo.indexes import MongoIndex
 from mongo.load_batches import MongoLoader
 from src.analysis import run_analysis_pipeline
 from src.cleaning import run_cleaning_pipeline
+from src.generate_dataset import generate_dataset
 from src.transformation import run_transformation_pipeline
 
 app = Flask(__name__)
@@ -22,6 +23,21 @@ mongo_logs_cache = ""
 def home():
 
     return render_template("index.html", etl_done=False, mongo_done=False)
+
+
+@app.route("/generate_dataset")
+def generate_dataset_route():
+
+    generate_dataset()
+
+    return render_template(
+        "index.html",
+        logs=None,
+        etl_done=False,
+        mongo_done=False,
+        mongo_logs=None,
+        query_logs=None,
+    )
 
 
 @app.route("/run_pipeline")
