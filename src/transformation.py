@@ -86,11 +86,6 @@ def create_high_value_flag(df):
 
 def run_transformation_pipeline(df):
 
-    print("\n")
-    print("=" * 70)
-    print("TRANSFORMATION PIPELINE")
-    print("=" * 70)
-
     df = translate_columns(df)
     df = create_quarter(df)
     df = create_amount_range(df)

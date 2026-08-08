@@ -32,40 +32,13 @@ def main():
         print(df.shape)
         print(df.head())
 
-        # Pipeline transformation
-        df = run_transformation_pipeline(df)
-
         print("\n")
         print("=" * 70)
         print("TRANSFORMATION PIPELINE")
         print("=" * 70)
 
-        print("\nDataset después de transformación:")
-        print(df.shape)
-
-        print("\n--- Primeras 5 filas de TRIMESTRE ---")
-        print(df["quarter"].head())
-
-        print("\n--- Primeras 5 filas de RANGO DE MONTO ---")
-        print(df["amount_range"].head())
-
-        print("\n--- Primeras 5 filas de PORCENTAJE DE COMISIÓN ---")
-        print(df["commission_percentage"].head())
-
-        print("\n--- Primeras 5 filas de TRANSACCIÓN DE ALTO VALOR ---")
-        print(df["is_high_value_transaction"].head())
-
-        print("\n--- Primeras 5 filas de las 4 columnas derivadas ---")
-        print(
-            df[
-                [
-                    "quarter",
-                    "amount_range",
-                    "commission_percentage",
-                    "is_high_value_transaction",
-                ]
-            ].head()
-        )
+        # Pipeline transformation
+        df = run_transformation_pipeline(df)
 
         # Exportación del archivo limpio
         df.to_csv("output/clean_transactions.csv", index=False, encoding="utf-8")
@@ -77,7 +50,6 @@ def main():
         print("=" * 70)
         print("ANALYSIS PIPELINE")
         print("=" * 70)
-        print("\nSe exportó el resumen de la tasa de rechazo a la carpeta output.")
 
         df = run_analysis_pipeline(df)
 
