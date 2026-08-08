@@ -30,7 +30,19 @@
 
         <h3>Próxima acción:</h3>
 
-        <p>➡ Ejecutar Cleaning Pipeline</p>
+        {% if not etl_done %}
+
+            <p>➡ Ejecutar Cleaning Pipeline</p>
+
+        {% elif not mongo_done %}
+
+            <p>➡ Cargar dataset a MongoDB</p>
+
+        {% else %}
+
+            <p>➡ Ejecutar Análisis de Mongo</p>
+
+        {% endif %}
 
     </div>
 
