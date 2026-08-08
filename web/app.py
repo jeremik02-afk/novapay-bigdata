@@ -2,7 +2,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 
 import pandas as pd
-from flask import Flask, render_template
+from flask import Flask, render_template, send_file
 
 from mongo.aggregate_queries import MongoAggregate
 from mongo.indexes import MongoIndex
@@ -75,6 +75,28 @@ def run_pipeline():
         mongo_done=False,
         mongo_logs=None,
         query_logs=None,
+    )
+
+
+@app.route("/download_clean_transactions")
+def download_clean_transactions():
+
+    return send_file(
+        "output/clean_transactions.csv",
+        as_attachment=True,
+        download_name="clean_transactions.csv",
+        mimetype="text/csv",
+    )
+
+
+@app.route("/download_channel_summary")
+def download_channel_summary():
+
+    return send_file(
+        "output/channel_summary.csv",
+        as_attachment=True,
+        download_name="channel_summary.csv",
+        mimetype="text/csv",
     )
 
 
