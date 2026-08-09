@@ -1,0 +1,11 @@
+stages:
+  - test
+
+test_runner:
+  stage: test
+  script:
+    - echo "Runner funcionando"
+    - echo "Hostname:"
+    - hostname
+    - echo "Sistema:"
+    - uname -a

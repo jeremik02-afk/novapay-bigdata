@@ -1,3 +1,5 @@
+import sys
+
 import pandas as pd
 
 from mongo.aggregate_queries import MongoAggregate
@@ -14,7 +16,10 @@ def main():
     print("BIENVENIDO A NOVAPAY PANAMÁ")
     print("=" * 70)
 
-    option = input("\n¿Desea limpiar el dataset? (S/N): ").strip().upper()
+    if "--ci" in sys.argv:
+        option = "S"
+    else:
+        option = input("\n¿Desea limpiar el dataset? (S/N): ").strip().upper()
 
     if option == "S":
 
@@ -57,7 +62,10 @@ def main():
         print("\nProceso cancelado")
         return
 
-    option = input("\n¿Desea subir el dataset a MongoDB? (S/N): ").strip().upper()
+    if "--ci" in sys.argv:
+        option = "S"
+    else:
+        option = input("\n¿Desea subir el dataset a MongoDB? (S/N): ").strip().upper()
 
     if option == "S":
 
