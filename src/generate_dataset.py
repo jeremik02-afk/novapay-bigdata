@@ -1,3 +1,4 @@
+import os
 import random
 from datetime import datetime, timedelta
 
@@ -53,6 +54,9 @@ def generate_dataset():
     chunk_size = 100_000
 
     header_escrito = False
+
+    if os.path.exists("data/transacciones_novapay.csv"):
+        os.remove("data/transacciones_novapay.csv")
 
     for inicio in range(1, n + 1, chunk_size):
 
