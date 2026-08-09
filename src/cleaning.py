@@ -1,8 +1,6 @@
 import numpy as np
 import pandas as pd
 
-df = pd.read_csv("data/transacciones_novapay.csv")
-
 # INSPECCIÓN INICIAL - rama feature/initial-inspection
 
 
