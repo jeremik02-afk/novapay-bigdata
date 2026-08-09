@@ -1,8 +1,7 @@
-## Aquí se va a desarrollar la Tarea 2 - Transformación y enriquecimiento de columnas (Python). VER PDF DE EXAMEN FINAL PARA VER LOS PASOS.
-
 import numpy as np
 
-## TRADUCCIÓN DE COLUMNAS - alinea el dataset con el esquema en inglés de mongo/schema.md
+# TRADUCCIÓN DE COLUMNAS - alinea el dataset con el esquema
+# en inglés de mongo/schema.md
 
 COLUMN_TRANSLATIONS = {
     "id_transaccion": "transaction_id",
@@ -31,7 +30,7 @@ def translate_columns(df):
     return df
 
 
-## COLUMNA QUARTER - insumo para segmentación en Power BI
+# COLUMNA QUARTER - insumo para segmentación en Power BI
 
 
 def create_quarter(df):
@@ -42,7 +41,7 @@ def create_quarter(df):
     return df
 
 
-## COLUMNA AMOUNT_RANGE - insumo para segmentación en Power BI
+# COLUMNA AMOUNT_RANGE - insumo para segmentación en Power BI
 
 
 def classify_amount(amount):
@@ -60,7 +59,7 @@ def create_amount_range(df):
     return df
 
 
-## COLUMNA COMMISSION_PERCENTAGE - insumo para identificar transacciones rentables
+# COLUMNA COMMISSION_PERCENTAGE - insumo para identificar transacciones rentables
 
 
 def create_commission_pct(df):
@@ -70,7 +69,7 @@ def create_commission_pct(df):
     return df
 
 
-## COLUMNA IS_HIGH_VALUE_TRANSACTION - insumo para identificar transacciones de alto impacto
+# COLUMNA IS_HIGH_VALUE_TRANSACTION - insumo para identificar transacciones de alto impacto
 
 
 def create_high_value_flag(df):
@@ -81,7 +80,7 @@ def create_high_value_flag(df):
     return df
 
 
-## PIPELINE DE TRANSFORMACIÓN - función compuesta para enriquecer el dataset limpio
+# PIPELINE DE TRANSFORMACIÓN - función compuesta para enriquecer el dataset limpio
 
 
 def run_transformation_pipeline(df):
