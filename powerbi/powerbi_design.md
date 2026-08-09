@@ -8,7 +8,7 @@ Este documento define el diseño del modelo de datos y del dashboard ejecutivo p
 
 # Tabla principal
 
-La tabla principal del modelo de datos será **Transactions**, la cual provendrá del archivo **transacciones_limpias.csv** generado durante el pipeline de limpieza y transformación en Python.
+La tabla principal del modelo de datos será **Transactions**, la cual provendrá del archivo **clean_transactions.csv** generado durante el pipeline de limpieza y transformación en Python.
 
 ---
 
@@ -17,22 +17,22 @@ La tabla principal del modelo de datos será **Transactions**, la cual provendr�
 La tabla **Transactions** estará compuesta por las siguientes columnas y sus respectivos tipos de datos en Power BI.
 
 
-| Columna | Descripción | Tipo de dato en Power BI |
-|---------|-------------|--------------------------|
-| id_transaccion | Identificador único de la transacción | Whole Number |
-| fecha | Fecha de la transacción convertida al formato Date | Date |
-| cliente_id | Código identificador del cliente | Text |
-| tipo_transaccion | Tipo de operación realizada (DEPOSITO, RETIRO, TRANSFERENCIA, PAGO_SERVICIO, PRESTAMO) | Text |
-| canal | Canal utilizado para la transacción (APP, WEB, AGENTE, ATM) | Text |
-| monto | Monto de la transacción en USD limpio y convertido a valor numérico | Decimal Number |
-| comision | Comisión asociada a la transacción en USD, con valores nulos tratados | Decimal Number |
-| provincia | Provincia de Panamá asociada a la transacción | Text |
-| estado | Estado de la transacción (COMPLETADA, PENDIENTE, RECHAZADA) | Text |
-| metodo_pago | Método utilizado para realizar la transacción, con valores nulos reemplazados | Text |
-| trimestre | Trimestre de la transacción generado a partir de la fecha (ejemplo: T1-2025) | Text |
-| rango_monto | Clasificación del monto según su valor (BAJO, MEDIO, ALTO) | Text |
-| comision_porcentaje | Porcentaje calculado de comisión respecto al monto de la transacción | Decimal Number |
-| es_transaccion_alta | Indica si la transacción tiene monto mayor o igual a 500 y estado COMPLETADA | True/False |
+| Columna                     | Descripción                                                                                  | Tipo de dato en Power BI |
+| --------------------------- | -------------------------------------------------------------------------------------------- | ------------------------ |
+| `transaction_id`            | Identificador único de la transacción                                                       | Whole Number             |
+| `date`                      | Fecha de la transacción convertida al formato Date                                          | Date                     |
+| `client_id`                 | Código identificador del cliente                                                            | Text                     |
+| `transaction_type`          | Tipo de operación realizada (DEPOSITO, RETIRO, TRANSFERENCIA, PAGO_SERVICIO, PRESTAMO)       | Text                     |
+| `channel`                   | Canal utilizado para la transacción (APP, WEB, AGENTE, ATM)                                  | Text                     |
+| `amount`                    | Monto de la transacción limpio y convertido a valor numérico                                | Decimal Number           |
+| `commission`                | Comisión asociada a la transacción, con valores nulos tratados                              | Decimal Number           |
+| `province`                  | Provincia de Panamá asociada a la transacción                                                | Text                     |
+| `status`                    | Estado de la transacción (COMPLETED, PENDING, REJECTED)                                     | Text                     |
+| `payment_method`            | Método utilizado para realizar la transacción, con valores nulos reemplazados                | Text                     |
+| `quarter`                   | Trimestre y año de la transacción generado a partir de la fecha (ejemplo: Q1-2025)            | Text                     |
+| `amount_range`              | Clasificación del monto según su valor (LOW, MEDIUM, HIGH)                                  | Text                     |
+| `commission_percentage`     | Porcentaje calculado de comisión respecto al monto de la transacción, redondeado a 2 decimales | Decimal Number           |
+| `is_high_value_transaction` | Indica si el monto es mayor o igual a 500 y el estado de la transacción es COMPLETED         | True/False               |
 
 ---
 
@@ -40,15 +40,15 @@ La tabla **Transactions** estará compuesta por las siguientes columnas y sus re
 
 El dashboard utilizará las siguientes columnas:
 
-| Columna          | Uso                                                                                                       |
-| ---------------- | --------------------------------------------------------------------------------------------------------- |
-| fecha            | Mostrar la evolución temporal de los montos mediante el gráfico de líneas.                                |
-| provincia        | Representar el monto total por provincia y servir como segmentador (slicer).                              |
-| canal            | Mostrar la distribución de transacciones por canal y servir como segmentador (slicer).                    |
-| tipo_transaccion | Mostrar el resumen por tipo de transacción en la matriz.                                                  |
-| estado           | Mostrar el estado de las transacciones en la matriz y calcular el porcentaje de transacciones rechazadas. |
-| monto            | Calcular el monto total y alimentar las visualizaciones relacionadas con montos.                          |
-| comision         | Calcular la comisión promedio mediante una medida DAX.                                                    |
+| Columna               | Uso                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| `date`                | Mostrar la evolución temporal de los montos mediante el gráfico de líneas.                                |
+| `province`            | Representar el monto total por provincia y servir como segmentador (slicer).                              |
+| `channel`             | Mostrar la distribución de transacciones por canal y servir como segmentador (slicer).                    |
+| `transaction_type`    | Mostrar el resumen por tipo de transacción en la matriz.                                                  |
+| `status`              | Mostrar el estado de las transacciones en la matriz y calcular el porcentaje de transacciones rechazadas. |
+| `amount`              | Calcular el monto total y alimentar las visualizaciones relacionadas con montos.                          |
+| `commission`          | Calcular la comisión promedio mediante una medida DAX.                                                    |
 
 ---
 
@@ -94,9 +94,9 @@ El dashboard estará compuesto por cuatro gráficos principales.
 
 ### 1. Monto total por provincia
 
-* **Tipo de gráfico:** Barras.
-* **Eje X:** Provincia.
-* **Valores:** Total Amount.
+* **Tipo de gráfico:** Barras horizontales.
+* **Eje X:** Total Amount.
+* **Eje Y:** Provincia.
 
 Permitirá identificar las provincias con mayor volumen de dinero transaccionado.
 
@@ -104,7 +104,7 @@ Permitirá identificar las provincias con mayor volumen de dinero transaccionado
 
 * **Tipo de gráfico:** Líneas.
 * **Eje X:** Fecha (agrupada por mes o trimestre).
-* **Valores:** Total Amount.
+* **Eje Y:** Total Amount.
 
 Permitirá visualizar la evolución de los montos durante el período analizado.
 
@@ -131,16 +131,16 @@ Permitirá comparar rápidamente el comportamiento de cada tipo de transacción 
 
 El dashboard contará con los siguientes segmentadores interactivos, los cuales filtrarán todas las visualizaciones de la página:
 
-* **Provincia** (`provincia`)
-* **Canal** (`canal`)
+* **Province** (`province`)
+* **Channel** (`channel`)
 
 ---
 
 # Consideraciones generales
 
-* Todas las visualizaciones deberán responder a los filtros aplicados mediante los slicers.
-* La columna **fecha** deberá configurarse como tipo **Date**.
-* Las columnas **monto**, **comision** y **comision_porcentaje** deberán configurarse como **Decimal Number**.
-* Los montos y comisiones deberán mostrarse con formato de moneda.
-* El dashboard se desarrollará en una única página para facilitar la visualización de los indicadores principales por parte del equipo gerencial.
-* El diseño descrito en este documento deberá utilizarse como referencia durante la construcción del dashboard para garantizar consistencia entre los integrantes del equipo.
+- Todas las visualizaciones responden a los filtros aplicados mediante los slicers.
+- La columna **date** está configurada como tipo **Date**.
+- Las columnas **amount**, **commission** y **commission_percentage** están configuradas como **Decimal Number**.
+- Los montos y las comisiones se muestran con formato de moneda.
+- El dashboard se desarrolla en una única página para facilitar la visualización de los indicadores principales por parte del equipo gerencial.
+- El diseño descrito en este documento sirve como referencia para garantizar la consistencia del dashboard entre los integrantes del equipo.
