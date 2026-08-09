@@ -1,11 +1,8 @@
 stages:
   - test
 
-test_runner:
+test_mongodb_connection:
   stage: test
+  image: python:3.10
   script:
-    - echo "Runner funcionando"
-    - echo "Hostname:"
-    - hostname
-    - echo "Sistema:"
-    - uname -a
+    - python -c "import socket; print('Probando conexión a MongoDB...'); s=socket.create_connection(('192.168.0.167', 27017), 5); print('CONEXIÓN TCP EXITOSA'); s.close()"
