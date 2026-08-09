@@ -5,4 +5,5 @@ test_mongodb_connection:
   stage: test
   image: python:3.10
   script:
-    - python -c "import socket; print('Probando conexión a MongoDB...'); s=socket.create_connection(('192.168.0.167', 27017), 5); print('CONEXIÓN TCP EXITOSA'); s.close()"
+    - pip install pymongo python-dotenv
+    - python -c "import os; from pymongo import MongoClient; uri=os.environ['MONGO_URI']; print('Probando conexión a MongoDB...'); client=MongoClient(uri, serverSelectionTimeoutMS=5000); client.admin.command('ping'); print('CONEXIÓN A MONGODB EXITOSA'); client.close()"
