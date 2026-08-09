@@ -8,14 +8,14 @@ Todos los nombres de archivos, carpetas, clases, funciones y variables se escrib
 
 | Elemento               | Convención                                    | Ejemplo                                    |
 | ---------------------- | ---------------------------------------------- | ------------------------------------------- |
-| Nombres de archivo     | `snake_case.py`                                | `data_cleaning.py`, `mongo_loader.py`        |
+| Nombres de archivo     | `snake_case.py`                                | `generate_dataset.py`, `load_batches.py`        |
 | Nombres de carpeta     | minúsculas                                     | `src/`, `data/`, `mongo/`, `powerbi/`        |
-| Clases                 | `PascalCase`                                   | `TransactionCleaner`, `MongoLoader`          |
-| Funciones / métodos    | `snake_case`, verbo + sustantivo               | `remove_duplicates()`, `load_dataset()`      |
+| Clases                 | `PascalCase`                                   | `MongoLoader`, `MongoIndex`          |
+| Funciones / métodos    | `snake_case`, verbo + sustantivo               | `remove_duplicates()`, `initial_inspection()`      |
 | Variables              | `snake_case`, descriptivas (nunca `x`, `df1`, `tmp`) | `clean_df`, `channel_summary`         |
-| Constantes             | `UPPER_SNAKE_CASE`                             | `RAW_CSV_PATH`, `BATCH_SIZE`                 |
+| Constantes             | `UPPER_SNAKE_CASE`                             | `MONGO_URI`, `BATCH_SIZE`                 |
 | Booleanos              | prefijo `is_` / `has_`                         | `is_high_value_transaction`                  |
-| Ramas                  | `kebab-case`                                   | `feature/mongo-index-creation`               |
+| Ramas                  | `kebab-case`                                   | `feature/mongo-connect`               |
 
 **Nota:** las columnas del CSV original (fecha, monto, provincia, etc.) provienen de los datos operativos reales de NovaPay en español, y se mantienen tal cual al leerlas del archivo crudo. La nomenclatura en inglés aplica al código que escribimos alrededor de ellas (funciones, variables, nuevos campos derivados en el código).
 
@@ -24,7 +24,7 @@ Todos los nombres de archivos, carpetas, clases, funciones y variables se escrib
 ### Ramas protegidas
 
 - **main** — rama de producción / estado siempre desplegable. **Protegida.**
-- **dev** — rama de integración, donde se juntan todas las funcionalidades antes de pasar a `main`. **Protegida.**
+- **develop** — rama de integración, donde se juntan todas las funcionalidades antes de pasar a `main`. **Protegida.**
 
 🔒 En las ramas protegidas **no se permite**:
 - Hacer push directo.
@@ -40,10 +40,10 @@ Los nombres de rama son cortos, en kebab-case (minúsculas, guiones medios, sin 
 
 ### Flujo estándar (feature / fix)
 
-1. Actualizar `dev` antes de empezar:
+1. Actualizar `develop` antes de empezar:
    ```
-   git checkout dev
-   git pull origin dev
+   git checkout develop
+   git pull origin develop
    ```
 2. Crear la rama de trabajo:
    ```
@@ -54,20 +54,20 @@ Los nombres de rama son cortos, en kebab-case (minúsculas, guiones medios, sin 
    ```
    git push origin feature/nombre-funcionalidad
    ```
-5. Abrir un Merge Request con **base `dev`** y **compare `feature/nombre-funcionalidad`**.
+5. Abrir un Merge Request con **base `develop`** y **compare `feature/nombre-funcionalidad`**.
 6. Atender comentarios de revisión si los hay:
    ```
    git add .
    git commit -m "fix(scope): aplicar cambios solicitados en revisión"
    git push
    ```
-7. Una vez aprobado, el merge hacia `dev` se hace desde la interfaz web — nunca en local.
+7. Una vez aprobado, el merge hacia `develop` se hace desde la interfaz web — nunca en local.
 8. Eliminar la rama después del merge.
 
-### Flujo de publicación (release: dev → main)
+### Flujo de publicación (release: develop → main)
 
 Cuando el proyecto está listo para producción / entrega:
-1. Crear un Merge Request desde `dev` hacia `main`.
+1. Crear un Merge Request desde `develop` hacia `main`.
 2. Revisión final.
 3. Merge aprobado.
 4. Deploy.
@@ -88,7 +88,7 @@ Si aparece un error crítico ya en producción:
    git push origin hotfix/descripcion-error
    ```
 3. Abrir un MR de `hotfix/descripcion-error` hacia `main`.
-4. **Importante:** después de aprobar y fusionar el hotfix en `main`, abrir también un MR de `main` hacia `dev` para mantener ambas ramas sincronizadas.
+4. **Importante:** después de aprobar y fusionar el hotfix en `main`, abrir también un MR de `main` hacia `develop` para mantener ambas ramas sincronizadas.
 
 ## 3. Formato de los Mensajes de Commit
 
@@ -112,8 +112,8 @@ type(scope): descripción en español
 
 ## 4. Proceso de Revisión
 
-- Todos los cambios se integran mediante un **Merge Request (MR)**, nunca se hace push directo a `main` ni a `dev` (ambas ramas están protegidas).
-- El MR de una rama `feature/*` o `fix/*` siempre se abre contra `dev`, nunca directamente contra `main` (excepto los hotfix, que van directo a `main`).
+- Todos los cambios se integran mediante un **Merge Request (MR)**, nunca se hace push directo a `main` ni a `develop` (ambas ramas están protegidas).
+- El MR de una rama `feature/*` o `fix/*` siempre se abre contra `develop`, nunca directamente contra `main` (excepto los hotfix, que van directo a `main`).
 - Todo MR requiere la aprobación de **al menos 2 miembros del equipo** antes de fusionarse.
 - La descripción del MR debe indicar a qué tarea/ítem del examen corresponde (p. ej. "Implements 1b — remove duplicates").
 - Los revisores verifican: si se siguen las convenciones de nomenclatura anteriores, si el script sigue funcionando de principio a fin, y si el historial de commits es descriptivo.
@@ -121,16 +121,43 @@ type(scope): descripción en español
 - El merge final siempre se realiza desde la interfaz web (GitHub/GitLab) — nunca en local.
 - Después de fusionar, la rama de trabajo se elimina.
 
-## 5. Checklist Antes de Abrir un MR
+## 5. Archivos y carpetas ignorados por Git
 
-- [ ] Los nombres de archivos, clases, funciones y variables están en inglés y siguen las convenciones anteriores
-- [ ] El nombre de la rama sigue el formato `feature/<descripción>`, `fix/<descripción>` o `hotfix/<descripción>`
-- [ ] La rama está actualizada respecto a `dev` (o `main`, en caso de hotfix) antes de abrir el MR
-- [ ] Los mensajes de commit siguen el formato `type(scope): descripción` (tipo en inglés, descripción en español)
-- [ ] El MR apunta a la rama correcta (`dev` para feature/fix, `main` solo para hotfix)
-- [ ] Se solicitó la revisión de al menos 2 miembros del equipo
+El proyecto utiliza `.gitignore` para evitar subir archivos locales, temporales, credenciales y archivos generados automáticamente.
 
+### Entorno virtual
 
-- [ ] El nombre de la rama sigue el formato `feature/<descripción>` o `fix/<descripción>`
-- [ ] Los mensajes de commit siguen el formato `type(scope): descripción` (tipo en inglés, descripción en español)
-- [ ] Se solicitó la revisión de al menos 2 miembros del equipo
+Cada integrante debe tener su propio entorno virtual. La carpeta no se sube al repositorio.
+
+- `.venv/`
+- `venv/`
+
+### Variables de entorno
+
+El archivo `.env` contiene variables de configuración y credenciales locales, por lo que **nunca debe subirse al repositorio**.
+
+- `.env`
+
+Cada integrante debe crear su propio archivo `.env` de manera local.
+
+### Datos y resultados
+
+Los archivos dentro de las carpetas `data/` y `output/` son de uso local y no se suben al repositorio.
+
+- `data/*`
+- `output/*`
+
+Las carpetas se mantienen en el repositorio mediante archivos `.gitkeep` cuando sea necesario.
+
+---
+
+## 6. Checklist Antes de Abrir un MR
+
+- [ ] Los nombres de archivos, clases, funciones y variables están en inglés y siguen las convenciones anteriores.
+- [ ] El nombre de la rama sigue el formato `feature/<descripción>`, `fix/<descripción>` o `hotfix/<descripción>`.
+- [ ] La rama está actualizada respecto a `develop` (o `main`, en caso de hotfix) antes de abrir el MR.
+- [ ] Los mensajes de commit siguen el formato `type(scope): descripción` (tipo en inglés, descripción en español).
+- [ ] El MR apunta a la rama correcta (`develop` para feature/fix, `main` solo para hotfix).
+- [ ] Se solicitó la revisión de al menos 2 miembros del equipo.
+- [ ] El código fue probado y funciona correctamente antes de abrir el MR.
+- [ ] El MR indica la tarea o ítem del examen que implementa.
