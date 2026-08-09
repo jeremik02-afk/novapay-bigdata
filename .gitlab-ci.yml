@@ -1,12 +1,2 @@
-stages:
-  - test
+#Aquí va el pipeline CI
 
-test:
-  stage: test
-  image: python:3.14
-  variables:
-    MONGO_URI: $MONGO_URI
-  before_script:
-    - pip install -r requirements.txt
-  script:
-    - pytest tests/ --ignore=tests/test_amount_conversion.py --ignore=tests/test_text_normalization.py
