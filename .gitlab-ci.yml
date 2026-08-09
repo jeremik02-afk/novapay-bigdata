@@ -3,6 +3,7 @@ image: python:3.14
 stages:
   - setup
   - lint
+  - run
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
@@ -30,3 +31,10 @@ revisar_estandares:
     - pip install flake8
     - flake8 src/ --max-line-length=100
   allow_failure: true
+
+ejecutar_scripts:
+  stage: run
+  script:
+    - source .venv/bin/activate
+    - python -m src.generate_dataset
+    - python -m src.final_exam_bigdata --ci
