@@ -21,3 +21,11 @@ preparar_entorno:
     paths:
       - .venv/
     expire_in: 1 hour
+
+revisar_estandares:
+  stage: lint
+  script:
+    - source .venv/bin/activate
+    - pip install flake8
+    - flake8 src/ --max-line-length=100
+  allow_failure: true
