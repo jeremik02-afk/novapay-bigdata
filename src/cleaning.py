@@ -1,9 +1,7 @@
 import numpy as np
 import pandas as pd
 
-df = pd.read_csv("data/transacciones_novapay.csv")
-
-## INSPECCIÓN INICIAL - rama feature/initial-inspection
+# INSPECCIÓN INICIAL - rama feature/initial-inspection
 
 
 def initial_inspection(df):
@@ -26,7 +24,7 @@ def initial_inspection(df):
     return df
 
 
-## ELIMINACIÓN DE DUPLICADOS - rama feature/remove-duplicates
+# ELIMINACIÓN DE DUPLICADOS - rama feature/remove-duplicates
 
 
 def remove_duplicates(df):
@@ -60,7 +58,7 @@ def remove_duplicates(df):
     return df
 
 
-## NORMALIZACIÓN DE COLUMNAS DE TEXTO
+# NORMALIZACIÓN DE COLUMNAS DE TEXTO
 
 
 def clean_text_columns(df):
@@ -86,7 +84,7 @@ def clean_text_columns(df):
     return df
 
 
-## CONVERSIÓN Y VALIDACIÓN DE MONTO - rama feature/convert-amount-type
+# CONVERSIÓN Y VALIDACIÓN DE MONTO - rama feature/convert-amount-type
 
 
 def clean_amount(df):
@@ -117,7 +115,7 @@ def clean_amount(df):
     return df
 
 
-## CONVERSIÓN Y VALIDACIÓN DE DATE- rama feature/convert-date-type
+# CONVERSIÓN Y VALIDACIÓN DE DATE- rama feature/convert-date-type
 
 
 def clean_date(df):
@@ -146,7 +144,7 @@ def clean_date(df):
     return df
 
 
-## TRATAMIENTO DE VALORES NULOS
+# TRATAMIENTO DE VALORES NULOS
 
 
 def handle_nulls(df):
@@ -197,7 +195,7 @@ def handle_nulls(df):
     return df
 
 
-## FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
+# FUNCIÓN COMPUESTA PARA EL PIPELINE - rama fix/final-exam-pipeline-import
 
 
 def run_cleaning_pipeline(df):

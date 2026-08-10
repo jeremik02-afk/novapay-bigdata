@@ -1,0 +1,45 @@
+image: python:3.14
+
+stages:
+  - setup
+  - lint
+  - run
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - .venv/
+
+preparar_entorno:
+  stage: setup
+  script:
+    - python -m venv .venv
+    - source .venv/bin/activate
+    - pip install -r requirements.txt
+  artifacts:
+    paths:
+      - .venv/
+    expire_in: 1 hour
+
+revisar_estandares:
+  stage: lint
+  script:
+    - source .venv/bin/activate
+    - pip install flake8
+    - flake8 src/ --max-line-length=100
+  allow_failure: true
+
+#ejecutar_scripts:
+#  stage: run
+#  script:
+#    - source .venv/bin/activate
+#    - python -m src.generate_dataset
+#    - python -m src.final_exam_bigdata --ci
+#  artifacts:
+#    paths:
+#      - output/channel_summary.csv
+#      - output/clean_transactions.csv
+#    expire_in: 1 week
