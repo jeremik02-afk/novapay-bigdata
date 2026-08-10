@@ -84,7 +84,7 @@ def generate_dataset():
                 [
                     i,
                     fecha,
-                    f"CLI{random.randint(1000,50000)}",
+                    f"CLI{random.randint(1000, 50000)}",
                     random.choice(tipos),
                     random.choice(canales),
                     monto,
