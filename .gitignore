@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.zip
+.ipynb_checkpoints/
+
+#carpetas
+data/*
+!data/.gitkeep
+output/*
+!output/.gitkeep
+
+#variables de entorno
+.env
+
+#entorno virtual
+.venv/
+venv/
+
+#flask
+instance/
+.webassets-cache/

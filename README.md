@@ -1,93 +1,240 @@
-# Novaplay Bigdata
+# NovaPay Bigdata
 
+Pipeline de Big Data de NovaPay: limpieza, transformación y análisis de datos transaccionales, con carga a MongoDB y visualización en Power BI.
 
+## Requisitos previos
 
-## Getting started
+Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas:
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+* [Python 3.10+](https://www.python.org/downloads/) instalado y disponible como `python` (o `python3`) en la terminal.
+* [Git](https://git-scm.com/downloads) instalado y disponible desde la terminal.
+* [Visual Studio Code](https://code.visualstudio.com/) recomendado para editar y ejecutar los scripts del proyecto.
+* Una cuenta de [MongoDB Atlas](https://www.mongodb.com/atlas) si se utilizará MongoDB en la nube.
+* MongoDB instalado localmente si se utilizará una instancia local.
+* Una máquina virtual configurada con MongoDB si se utilizará MongoDB mediante una máquina virtual.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+> **Nota:** No es necesario utilizar todas las opciones de MongoDB. El proyecto puede conectarse a MongoDB Atlas, a una instalación local de MongoDB o a una instancia de MongoDB ejecutándose dentro de una máquina virtual, dependiendo de la configuración utilizada.
 
-## Add your files
+## Instalación del entorno local
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Sigue estos pasos para levantar el entorno de desarrollo en tu máquina.
 
+### 1. Clonar el repositorio
+
+```bash
+git clone https://gitlab.com/big-data-itse/novapay-bigdata.git
+cd novapay-bigdata
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/big-data-itse/novaplay-bigdata.git
-git branch -M main
-git push -uf origin main
+
+### 2. Crear el entorno virtual
+
+El proyecto utiliza un entorno virtual de Python para mantener las dependencias aisladas del resto de las instalaciones de cada integrante.
+
+**Desde la terminal:**
+
+```bash
+python -m venv .venv
 ```
 
-## Integrate with your tools
+**Desde Visual Studio Code:**
 
-* [Set up project integrations](https://gitlab.com/big-data-itse/novaplay-bigdata/-/settings/integrations)
+1. Abre la carpeta del proyecto en Visual Studio Code.
+2. Abre la paleta de comandos con `Ctrl + Shift + P`.
+3. Selecciona **Python: Create Environment**.
+4. Selecciona **Venv** como tipo de entorno.
+5. Selecciona la versión de Python instalada (Python 3.10 o superior).
+6. Visual Studio Code creará automáticamente la carpeta `.venv` dentro del proyecto.
 
-## Collaborate with your team
+### 3. Activar el entorno virtual
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+**macOS / Linux:**
 
-## Test and Deploy
+```bash
+source .venv/bin/activate
+```
 
-Use the built-in continuous integration in GitLab.
+**Windows (PowerShell):**
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-***
+**Windows (cmd):**
 
-# Editing this README
+```cmd
+.venv\Scripts\activate.bat
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+En Visual Studio Code también puedes seleccionar el entorno desde la barra de estado o mediante **Python: Select Interpreter**, seleccionando el intérprete ubicado dentro de `.venv`.
 
-## Suggestions for a good README
+Cuando el entorno esté activo, verás el prefijo `(.venv)` en tu terminal.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 4. Instalar las dependencias
 
-## Name
-Choose a self-explaining name for your project.
+Con el entorno virtual activado, instala todas las dependencias del proyecto:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+pip install -r requirements.txt
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### 5. Verificar la instalación
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Ejecuta el siguiente comando para comprobar que las principales dependencias del proyecto estén instaladas correctamente:
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```bash
+python -c "import pandas, numpy, pymongo, dotenv; print('OK: entorno listo')"
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Si el comando imprime:
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```text
+OK: entorno listo
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+sin mostrar errores, las dependencias principales quedaron correctamente instaladas.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Para salir del entorno virtual en cualquier momento, ejecuta:
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```bash
+deactivate
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Configuración de MongoDB
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Este proyecto lee la URI de conexión a MongoDB desde la variable de entorno
+`MONGO_URI`. Si no se define, se usa por defecto la conexión local
+(`mongodb://localhost:27017/`).
 
-## License
-For open source projects, say how it is licensed.
+### Configurar la variable de entorno
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+La variable `MONGO_URI` puede configurarse directamente en el sistema o mediante
+un archivo `.env` local.
+
+**macOS / Linux:**
+
+```bash
+export MONGO_URI='mongodb+srv://usuario:password@host/'
+```
+
+**Windows (cmd):**
+
+```cmd
+set MONGO_URI=mongodb+srv://usuario:password@host/
+```
+
+**Windows (PowerShell):**
+
+```powershell
+$env:MONGO_URI='mongodb+srv://usuario:password@host/'
+```
+
+También se puede configurar mediante un archivo `.env` en la raíz del proyecto:
+
+```text
+.env
+```
+
+Dentro del archivo:
+
+```env
+MONGO_URI=mongodb+srv://usuario:password@host/
+```
+
+Cada integrante del equipo debe crear su propio archivo `.env` de manera local.
+
+### Conexión con MongoDB Atlas
+
+Para utilizar MongoDB Atlas, se debe obtener la connection string desde el
+cluster de MongoDB Atlas.
+
+En MongoDB Atlas:
+
+1. Entrar al proyecto correspondiente.
+2. Seleccionar el cluster.
+3. Seleccionar **Connect**.
+4. Seleccionar **Drivers**.
+5. Copiar la connection string proporcionada por Atlas.
+6. Reemplazar `usuario`, `password` y `host` con los datos correspondientes.
+
+La URI tendrá una estructura similar a:
+
+```text
+mongodb+srv://usuario:password@host/
+```
+
+La dirección IP desde la cual se realiza la conexión también debe estar
+permitida en **Network Access** de MongoDB Atlas.
+
+### Conexión con MongoDB local
+
+Si MongoDB está instalado y ejecutándose directamente en la computadora,
+se puede utilizar la conexión local:
+
+```text
+mongodb://localhost:27017/
+```
+
+En este caso, el archivo `.env` puede contener:
+
+```env
+MONGO_URI=mongodb://localhost:27017/
+```
+
+MongoDB debe estar ejecutándose en el puerto `27017`.
+
+### Conexión con MongoDB en una máquina virtual
+
+También se puede utilizar MongoDB ejecutándose dentro de una máquina virtual.
+
+En esta configuración, MongoDB se ejecuta dentro de un contenedor de MongoDB
+en la máquina virtual y el puerto `27017` se expone para permitir conexiones
+desde la computadora donde se ejecuta el proyecto.
+
+En lugar de utilizar `localhost`, se debe utilizar la dirección IP de la
+máquina virtual:
+
+```text
+MONGO_URI=mongodb://IP_DE_LA_MAQUINA_VIRTUAL:27017/
+```
+
+Por ejemplo:
+
+```text
+MONGO_URI=mongodb://192.168.56.101:27017/
+```
+
+La dirección IP debe corresponder a la máquina virtual y ser accesible desde
+la computadora donde se ejecuta el proyecto.
+
+La máquina virtual y el contenedor de MongoDB deben estar ejecutándose antes
+de iniciar el pipeline.
+
+**Importante:** nunca subas credenciales reales al repositorio. Usa esta
+variable de entorno localmente y variables protegidas de GitLab CI/CD
+(Settings → CI/CD → Variables) para el pipeline.
+
+El archivo `.env` está incluido en `.gitignore`, por lo que no debe subirse
+al repositorio.
+
+## Estructura del proyecto
+
+```text
+novaplay-bigdata/
+├── src/                    # Scripts de limpieza, transformación y análisis
+├── data/                   # Datos crudos y procesados (no versionados)
+├── output/                 # Resultados generados por los scripts (no versionados)
+├── mongo/                  # Scripts, esquema e índices de MongoDB
+├── powerbi/                # Recursos, modelo y documentación de Power BI
+├── docs/                   # Documentación adicional, diseños y capturas
+├── web/                    # Aplicación web
+│   ├── static/             # Archivos estáticos de la aplicación web
+│   └── templates/          # Plantillas HTML de la aplicación web
+├── .gitignore              # Archivos y carpetas ignorados por Git
+├── CONTRIBUTING.md         # Guía de contribución y convenciones del proyecto
+├── README.md               # Documentación principal del proyecto
+└── requirements.txt        # Dependencias de Python
+```
+
+## Contribuir
+
+Antes de abrir un Merge Request, revisa la [guía de contribución](CONTRIBUTING.md), que define convenciones de nomenclatura, flujo de ramas y formato de commits.
