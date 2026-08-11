@@ -32,14 +32,17 @@ revisar_estandares:
     - flake8 src/ --max-line-length=100
   allow_failure: true
 
-#ejecutar_scripts:
-#  stage: run
-#  script:
-#    - source .venv/bin/activate
-#    - python -m src.generate_dataset
-#    - python -m src.final_exam_bigdata --ci
-#  artifacts:
-#    paths:
-#      - output/channel_summary.csv
-#      - output/clean_transactions.csv
-#    expire_in: 1 week
+ejecutar_scripts:
+  stage: run
+  script:
+    - source .venv/bin/activate
+    - python -m src.generate_dataset
+    - python -m src.final_exam_bigdata --ci
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && ($CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main")'
+    - when: never
+  artifacts:
+    paths:
+      - output/channel_summary.csv
+      - output/clean_transactions.csv
+    expire_in: 1 week
