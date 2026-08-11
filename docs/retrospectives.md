@@ -56,44 +56,41 @@ La construcción progresiva de la Wiki facilitó la consolidación final de la d
 
 ---
 
-# Improvements
+## Improvements
 
-## 1. Configurar los entornos y credenciales desde etapas tempranas
+### 1. Permitir la selección dinámica del archivo de entrada
 
-La validación final se vio afectada por problemas de conectividad relacionados con MongoDB Atlas y diferencias entre entornos locales y remotos.
-
-**Oportunidad de mejora:**
-
-Definir y validar las configuraciones de entorno desde los primeros sprints.
-
----
-
-## 2. Automatizar una mayor cantidad de pruebas
-
-Aunque se implementaron pruebas importantes, parte de las validaciones continuaron dependiendo de ejecuciones manuales.
+Actualmente el proceso de limpieza depende de que el archivo tenga un nombre específico preconfigurado dentro del pipeline. Esto limita la flexibilidad de uso y obliga a renombrar archivos antes de ejecutar el proceso.
 
 **Oportunidad de mejora:**
+Incorporar un mecanismo que permita al usuario seleccionar el archivo que desea procesar desde la interfaz o mediante parámetros de configuración, eliminando la dependencia de nombres predeterminados.
 
-Automatizar completamente las pruebas E2E e incorporarlas al pipeline CI/CD.
+### 2. Mejorar la experiencia de usuario de la interfaz
 
----
+Aunque la aplicación cumple con las funcionalidades requeridas, algunos flujos de navegación y visualización pueden resultar poco intuitivos para usuarios sin conocimiento técnico.
 
-## 3. Mantener sincronización continua entre código y documentación
+**Oportunidad de mejora:**
+Optimizar la interfaz mediante mejoras visuales, mensajes de retroalimentación más claros, indicadores de progreso y una organización más intuitiva de las opciones disponibles.
+
+### 3. Optimizar la carga de datos hacia MongoDB en el pipeline CI/CD
+
+Durante las ejecuciones automáticas del pipeline, la carga completa de los más de un millón de registros hacia MongoDB puede incrementar significativamente los tiempos de ejecución y el consumo de recursos.
+
+**Oportunidad de mejora:**
+Implementar estrategias que permitan ejecutar cargas parciales o simuladas durante los procesos de integración continua y reservar la carga completa para eventos específicos, como merges a ramas principales o despliegues de release.
+
+### 4. Mantener sincronización continua entre código y documentación
 
 Durante el proyecto surgieron casos donde algunos documentos conservaron nombres históricos o referencias anteriores.
 
 **Oportunidad de mejora:**
-
 Actualizar inmediatamente la documentación cada vez que se modifique una funcionalidad importante.
 
----
-
-## 4. Incorporar monitoreo y registros de ejecución
+### 5. Incorporar monitoreo y registros de ejecución
 
 La detección de errores dependió principalmente de la observación manual de la consola.
 
 **Oportunidad de mejora:**
-
 Agregar mecanismos de logging y trazabilidad operacional para facilitar diagnósticos.
 
 ---
