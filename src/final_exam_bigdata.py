@@ -79,7 +79,7 @@ def main():
 
         loader.connect()
 
-        loader.collection.delete_many({})
+        loader.collection.drop()
         print("\nColección limpiada.")
 
         loader.load_in_batches(df)
